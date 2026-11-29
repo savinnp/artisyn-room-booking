@@ -64,3 +64,10 @@ nunit-*.xml
 
 # Visual Studio
 .vs/
+# Artisyn implementation harness: generated state
+.harness/state/objects/
+.harness/state/launch/runs/
+.harness/state/launch/reports/
+.harness/state/launch/package.local.json
+# Keep the committed harness package complete: the .NET rule above ignores every bin/ folder
+!.claude/skills/implementation-harness/bin/

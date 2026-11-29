@@ -36,60 +36,21 @@ dotnet test
 - `tests/RoomBooking.Domain.Tests`: the booking rules.
 - `tests/RoomBooking.Web.Tests`: the HTTP API, run in memory with `WebApplicationFactory` against a temporary SQLite file per test.
 
-## Booking rules
-
-- The start must be before the end, and a booking must last at least 15 minutes.
-- A booking must be within working hours, 09:00–19:00, on a single day. Ending exactly at 19:00 is fine.
-- Bookings of the same room must not overlap. Back-to-back bookings (one ends at 11:00, the next starts at 11:00) are allowed.
-- A topic and the organizer's name are required (at most 200 and 100 characters).
-
-If a rule is broken, the page and the API return a message that says which rule.
-
-## HTTP API
-
-| Method and path | Result |
-|---|---|
-| `GET /api/rooms` | `200` with `[{ "id", "name", "capacity" }]` |
-| `GET /api/bookings?date=2026-11-25` | `200` with the bookings that start on that day; `400` if `date` is missing or not `yyyy-MM-dd` |
-| `POST /api/bookings` | `201` with the created booking; `400` if a rule is broken or the room does not exist; `409` if it overlaps another booking |
-| `DELETE /api/bookings/{id}` | `204`; `404` if there is no such booking |
-
-A booking looks like this (the `POST` body is the same without `id`):
-
-```json
-{
-  "id": 1,
-  "roomId": 2,
-  "title": "Sprint planning",
-  "organizer": "Alex Kim",
-  "start": "2026-11-25T10:00:00",
-  "end": "2026-11-25T11:00:00"
-}
-```
-
-Errors are [problem details](https://www.rfc-editor.org/rfc/rfc9457): `detail` holds the whole message and `errors` lists each broken rule.
-
-```json
-{
-  "status": 409,
-  "title": "Booking conflict",
-  "detail": "The room is already booked from 10:00 to 11:00 (\"Sprint planning\").",
-  "errors": ["The room is already booked from 10:00 to 11:00 (\"Sprint planning\")."]
-}
-```
-
 ## Assumptions
 
-- **One time zone.** All times are the office's local time. The API takes and returns times without a UTC offset (`2026-11-25T10:00:00`) and rejects times that have one (`...Z`, `...+03:00`). Times are stored as they are, with no conversion. The server runs in the office's time zone, so "today" on the page is the server's date.
-- Any day can be booked, including weekends and past days: the rules above do not restrict that.
-- The schema is created with EF Core's `EnsureCreated`, without migrations. If the data model changes, delete the database file.
-- The overlap check and the insert run in one SQLite write transaction, so two simultaneous requests cannot book the same slot.
+One time zone with no UTC offsets, any day bookable, no migrations, no sign-in: the
+full list is under "Settled decisions" in the [System Overview](docs/Target%20Architecture%20%28HLD%29/v1/System%20Overview.md#settled-decisions).
 
-## Project layout
+## Architecture
 
-```
-src/RoomBooking.Domain        Booking rules and entities; no web or database dependencies
-src/RoomBooking.Web           ASP.NET Core app: Blazor UI, HTTP API, EF Core + SQLite storage
-tests/RoomBooking.Domain.Tests
-tests/RoomBooking.Web.Tests
-```
+- Design: [Web App](docs/Target%20Architecture%20%28HLD%29/v1/Containers/Web%20App.md) and [Database](docs/Target%20Architecture%20%28HLD%29/v1/Containers/Database.md) containers, [System Overview](docs/Target%20Architecture%20%28HLD%29/v1/System%20Overview.md) (settled decisions such as one time zone and no migrations).
+- Implementation: [Web App components](docs/System%20Architecture%20%28LLD%29/Web%20App/00%20Overview.md) — [booking rules](docs/System%20Architecture%20%28LLD%29/Web%20App/Booking%20Rules.md), [HTTP API](docs/System%20Architecture%20%28LLD%29/Web%20App/HTTP%20API.md) with request and error formats — and the [database schema](docs/System%20Architecture%20%28LLD%29/Database/Schema.md).
+- Everything else: [docs/README.md](docs/README.md).
+
+## Your AI teammate
+
+This repository carries a Claude Code harness; `CLAUDE.md` is its entry point.
+
+- `/dev <what you want>` runs a story end to end: intent, branch, plan, implementation, tests, docs, archive ([Dev Lifecycle](docs/Engineering%20Guide/Lifecycles/01%20Dev%20Lifecycle.md)).
+- Agents: `@domain-dev` (booking rules), `@web-app` (UI, API, storage), `@architect` (reviews), `@docs-writer` (docs), `@onboarding` (setup help for newcomers).
+- Coding rules: [Code Conventions](docs/Engineering%20Guide/01%20Conventions.md).

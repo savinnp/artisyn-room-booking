@@ -1,0 +1,1600 @@
+{
+  "schema_version": 2,
+  "package": {
+    "name": "@dataart/artisyn-implementation-harness",
+    "version": "4.2.0",
+    "channel": "npm"
+  },
+  "launch": {
+    "run_id": "20261128T163046Z-launch",
+    "operation": "0087a766-c7a7-4fbc-8d8c-db4afe71576b",
+    "plan_sha256": "60148c839b50bf3a31590872e01f2352070f34a516182db9652e6704d0830811"
+  },
+  "canonical": {
+    "skills/dev/interfaces/intent.md": {
+      "recorded_sha256": "dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "snapshot": "objects/dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/announce-progress.md": {
+      "recorded_sha256": "c55c992a99c1f5ec28ac33ae0181254b1960715820784b638a1a2d3789b6adcf",
+      "snapshot": "objects/c55c992a99c1f5ec28ac33ae0181254b1960715820784b638a1a2d3789b6adcf",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/approval-intelligent.md": {
+      "recorded_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "snapshot": "objects/ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/approval-sign-off.md": {
+      "recorded_sha256": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "snapshot": "objects/41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/do-report-commit.md": {
+      "recorded_sha256": "79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "snapshot": "objects/79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/metrics.md": {
+      "recorded_sha256": "02984f212928c25b48f3c95bb5837d9bb6913c884443c1fdb8ee97af5836456e",
+      "snapshot": "objects/02984f212928c25b48f3c95bb5837d9bb6913c884443c1fdb8ee97af5836456e",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/phase-sign-off.md": {
+      "recorded_sha256": "41d3e3c7aa09478cc4a59d32e49598d52d4107824349abdea2e2b2f0aa8f1087",
+      "snapshot": "objects/41d3e3c7aa09478cc4a59d32e49598d52d4107824349abdea2e2b2f0aa8f1087",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/review-gate.md": {
+      "recorded_sha256": "233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "snapshot": "objects/233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/satellite-review.md": {
+      "recorded_sha256": "76e6712baeec0630bfcf887047fe81814cb9bfcbdd48eb8d8871457877b18be8",
+      "snapshot": "objects/76e6712baeec0630bfcf887047fe81814cb9bfcbdd48eb8d8871457877b18be8",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/session-continuity.md": {
+      "recorded_sha256": "7e2a7c6e597127da093fc229e613b8d02283bd56ceb18f9c87dfd84015571f49",
+      "snapshot": "objects/7e2a7c6e597127da093fc229e613b8d02283bd56ceb18f9c87dfd84015571f49",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/task-tracking.md": {
+      "recorded_sha256": "b758a523c0d6b5498481b748c2179c673455ae1416ef2b4f641906624c960670",
+      "snapshot": "objects/b758a523c0d6b5498481b748c2179c673455ae1416ef2b4f641906624c960670",
+      "origin": "canonical"
+    },
+    "skills/dev/patterns/write-confirm.md": {
+      "recorded_sha256": "e5ea574909f7af3148acf5d676619a675019f6fb6652c9fa2347761e9258fdca",
+      "snapshot": "objects/e5ea574909f7af3148acf5d676619a675019f6fb6652c9fa2347761e9258fdca",
+      "origin": "canonical"
+    },
+    "skills/dev/references/00-router.md": {
+      "recorded_sha256": "c359100eca838f9c18dd0d306f295415e74960c9f297bf0cda5821deb971fb37",
+      "snapshot": "objects/c359100eca838f9c18dd0d306f295415e74960c9f297bf0cda5821deb971fb37",
+      "origin": "canonical"
+    },
+    "skills/dev/references/01-context-gathering.md": {
+      "recorded_sha256": "62565c40c1616bb25cec11abf497eb8bbadb12c1f4f42ad6d63872c2d1acc55d",
+      "snapshot": "objects/62565c40c1616bb25cec11abf497eb8bbadb12c1f4f42ad6d63872c2d1acc55d",
+      "origin": "canonical"
+    },
+    "skills/dev/references/02-ceremony.md": {
+      "recorded_sha256": "d50a933e6ff095aacd5148e72b45ca70158846cc2cfab6e0cd8a4a01c77dffe9",
+      "snapshot": "objects/d50a933e6ff095aacd5148e72b45ca70158846cc2cfab6e0cd8a4a01c77dffe9",
+      "origin": "canonical"
+    },
+    "skills/dev/references/03-plan.md": {
+      "recorded_sha256": "b7d734c35274293a5cba4570ce45ea83817aaf1f712cbf4cb04cb8f8001d50cd",
+      "snapshot": "objects/b7d734c35274293a5cba4570ce45ea83817aaf1f712cbf4cb04cb8f8001d50cd",
+      "origin": "canonical"
+    },
+    "skills/dev/references/04-implement.md": {
+      "recorded_sha256": "fa66c08fec28a01e1d0f62614a2e191134f772200952755ecaa57e87aa890790",
+      "snapshot": "objects/fa66c08fec28a01e1d0f62614a2e191134f772200952755ecaa57e87aa890790",
+      "origin": "canonical"
+    },
+    "skills/dev/references/05-test.md": {
+      "recorded_sha256": "dfc251095e51b76dbc83544f25687a13ae715d3944d1de3c50bbf1857b1eb7ea",
+      "snapshot": "objects/dfc251095e51b76dbc83544f25687a13ae715d3944d1de3c50bbf1857b1eb7ea",
+      "origin": "canonical"
+    },
+    "skills/dev/references/06-document.md": {
+      "recorded_sha256": "d1685676367e2f372cb9224a86e3388fd783d0e77c69aa0cb90136d8f6afd907",
+      "snapshot": "objects/d1685676367e2f372cb9224a86e3388fd783d0e77c69aa0cb90136d8f6afd907",
+      "origin": "canonical"
+    },
+    "skills/dev/references/07-completion.md": {
+      "recorded_sha256": "236173c7501fd432358e42c07c12c9bd1e9fa6592b796229b68621b418bb5dd5",
+      "snapshot": "objects/236173c7501fd432358e42c07c12c9bd1e9fa6592b796229b68621b418bb5dd5",
+      "origin": "canonical"
+    },
+    "skills/dev/scripts/constants.mjs": {
+      "recorded_sha256": "f146f7191dc328a1277d36c6394298b233e87a0aafe27855c14b0500b1d02af3",
+      "snapshot": "objects/f146f7191dc328a1277d36c6394298b233e87a0aafe27855c14b0500b1d02af3",
+      "origin": "canonical"
+    },
+    "skills/dev/scripts/quality.mjs": {
+      "recorded_sha256": "22056ce878baf70a6effda07fd3e39712308461df45193ebcb32b6228cf07de4",
+      "snapshot": "objects/22056ce878baf70a6effda07fd3e39712308461df45193ebcb32b6228cf07de4",
+      "origin": "canonical"
+    },
+    "skills/dev/scripts/quality.test.mjs": {
+      "recorded_sha256": "a15dca2ca2ac0d2bcbe115a6e7038dd30f81f523d79e851a6c53448068bd3b6b",
+      "snapshot": "objects/a15dca2ca2ac0d2bcbe115a6e7038dd30f81f523d79e851a6c53448068bd3b6b",
+      "origin": "canonical"
+    },
+    "skills/dev/scripts/timing.mjs": {
+      "recorded_sha256": "89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "snapshot": "objects/89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "origin": "canonical"
+    },
+    "skills/dev/scripts/timing.test.mjs": {
+      "recorded_sha256": "7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "snapshot": "objects/7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "origin": "canonical"
+    },
+    "skills/dev/scripts/utils.mjs": {
+      "recorded_sha256": "3d5ed3bb6cdfaee0ec34f29956cbe6512d95383319680514bf982948e1a520da",
+      "snapshot": "objects/3d5ed3bb6cdfaee0ec34f29956cbe6512d95383319680514bf982948e1a520da",
+      "origin": "canonical"
+    },
+    "skills/dev/TEMPLATE.md": {
+      "recorded_sha256": "28c413127e4702732c3e4e02907b8e05f853b9851fdeacced037690345cf564f",
+      "snapshot": "objects/28c413127e4702732c3e4e02907b8e05f853b9851fdeacced037690345cf564f",
+      "origin": "canonical"
+    },
+    "skills/dev/templates/plan.md": {
+      "recorded_sha256": "674701ddfe9721f5851e497c81a00e583ddf2594d98598c1ffc9f0a914a70379",
+      "snapshot": "objects/674701ddfe9721f5851e497c81a00e583ddf2594d98598c1ffc9f0a914a70379",
+      "origin": "canonical"
+    },
+    "skills/dev/templates/report.md": {
+      "recorded_sha256": "76f2871bf75b18d765a1b22bcb382785e070925f34f1bdb7e85024e6f95a4d98",
+      "snapshot": "objects/76f2871bf75b18d765a1b22bcb382785e070925f34f1bdb7e85024e6f95a4d98",
+      "origin": "canonical"
+    },
+    "skills/dev/templates/stat.json": {
+      "recorded_sha256": "f6f0679edb987e0d8ce630a064987ed79e9657b964cc8d2e6982c6fa279a9f56",
+      "snapshot": "objects/f6f0679edb987e0d8ce630a064987ed79e9657b964cc8d2e6982c6fa279a9f56",
+      "origin": "canonical"
+    },
+    "skills/dev/templates/stat.schema.json": {
+      "recorded_sha256": "7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "snapshot": "objects/7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "origin": "canonical"
+    },
+    "adaptors/claude/planning.md": {
+      "recorded_sha256": "513679f6afe3d0575a0b43a48b242249a1b0199608859487e9209e480629364f",
+      "snapshot": "objects/513679f6afe3d0575a0b43a48b242249a1b0199608859487e9209e480629364f",
+      "origin": "canonical"
+    },
+    "adaptors/claude/task-tracking.md": {
+      "recorded_sha256": "f9a9c1c384376eedaab5f8bbf1b5aefdb4a1293d3869f5fb2948c3c6215fb752",
+      "snapshot": "objects/f9a9c1c384376eedaab5f8bbf1b5aefdb4a1293d3869f5fb2948c3c6215fb752",
+      "origin": "canonical"
+    },
+    "adaptors/claude/delegation.md": {
+      "recorded_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "snapshot": "objects/ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "origin": "canonical"
+    },
+    "adaptors/claude/interaction.md": {
+      "recorded_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "snapshot": "objects/03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "origin": "canonical"
+    },
+    "adaptors/claude/context.md": {
+      "recorded_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "snapshot": "objects/066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "origin": "canonical"
+    },
+    "adaptors/claude/browser.md": {
+      "recorded_sha256": "a710499dd875ecf35f2d4cbfdaa635aa2cfbe21bfcf457826a402fbc50ab32bc",
+      "snapshot": "objects/a710499dd875ecf35f2d4cbfdaa635aa2cfbe21bfcf457826a402fbc50ab32bc",
+      "origin": "canonical"
+    },
+    "adaptors/claude/credentials.md": {
+      "recorded_sha256": "a6901ab061a8a64b186be662e1be09e53e6fba91d2c6b96400dd901c83e0315d",
+      "snapshot": "objects/a6901ab061a8a64b186be662e1be09e53e6fba91d2c6b96400dd901c83e0315d",
+      "origin": "canonical"
+    },
+    "adaptors/claude/review.md": {
+      "recorded_sha256": "aed8b9e0c93c4ca309ceaa31f851838406ad80d03bd5cabe6c330b9c73e75740",
+      "snapshot": "objects/aed8b9e0c93c4ca309ceaa31f851838406ad80d03bd5cabe6c330b9c73e75740",
+      "origin": "canonical"
+    },
+    "agents/architect/TEMPLATE.md": {
+      "recorded_sha256": "dd5f42fd3656c971481dd730498de757ee7459dc829dc613002abbaf292bc99b",
+      "snapshot": "objects/dd5f42fd3656c971481dd730498de757ee7459dc829dc613002abbaf292bc99b",
+      "origin": "canonical"
+    },
+    "agents/docs-writer/TEMPLATE.md": {
+      "recorded_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "snapshot": "objects/441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "origin": "canonical"
+    },
+    "agents/onboarding/TEMPLATE.md": {
+      "recorded_sha256": "6f7ae96c24797dca51107fde8bda55c1b4cc1de1eb4f341b620aee06b20057d0",
+      "snapshot": "objects/6f7ae96c24797dca51107fde8bda55c1b4cc1de1eb4f341b620aee06b20057d0",
+      "origin": "canonical"
+    },
+    "agents/layer/TEMPLATE.md": {
+      "recorded_sha256": "b53dc6c4503a9e1cfbf8c7a9621f4aff400e20ca70ba9985734ce7a1ed480144",
+      "snapshot": "objects/b53dc6c4503a9e1cfbf8c7a9621f4aff400e20ca70ba9985734ce7a1ed480144",
+      "origin": "canonical"
+    },
+    "mcp.json": {
+      "recorded_sha256": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+      "snapshot": "objects/d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/01 Conventions.md": {
+      "recorded_sha256": "5154d3786dd6da3f765ecbfb2b6a5143416ac376b3ad3607efdbd464c55d9ee3",
+      "snapshot": "objects/5154d3786dd6da3f765ecbfb2b6a5143416ac376b3ad3607efdbd464c55d9ee3",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/03 Engineer Role.md": {
+      "recorded_sha256": "649ca952e9ba85ca6eec2080893a22a4a1838edfdf23c5efe2b70e142e43cd67",
+      "snapshot": "objects/649ca952e9ba85ca6eec2080893a22a4a1838edfdf23c5efe2b70e142e43cd67",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/04 AI Coding Tool Compatibility.md": {
+      "recorded_sha256": "14957ab8159b84fa6bb335e87ecbf203326ec328ec47c6c828af6fb9b6bf0bbb",
+      "snapshot": "objects/14957ab8159b84fa6bb335e87ecbf203326ec328ec47c6c828af6fb9b6bf0bbb",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/Documentation/01 Principles.md": {
+      "recorded_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
+      "snapshot": "objects/38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/Documentation/02 Structure.md": {
+      "recorded_sha256": "9c2bf93c76f234c8175e3c4f10d714442f420661301b1439207af602617a1d64",
+      "snapshot": "objects/9c2bf93c76f234c8175e3c4f10d714442f420661301b1439207af602617a1d64",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/Documentation/03 HLD Intent.md": {
+      "recorded_sha256": "b713f794c823d6d0342ad8b5b23025984096e1a10ed8d975f5c20eb481888850",
+      "snapshot": "objects/b713f794c823d6d0342ad8b5b23025984096e1a10ed8d975f5c20eb481888850",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/Documentation/04 LLD Intent.md": {
+      "recorded_sha256": "16e1b214034c9100e30b03117412b56ac198bcef97837b1dc7d465f6328107c9",
+      "snapshot": "objects/16e1b214034c9100e30b03117412b56ac198bcef97837b1dc7d465f6328107c9",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/Documentation/07 Terminology.md": {
+      "recorded_sha256": "02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
+      "snapshot": "objects/02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/Lifecycles/00 Overview.md": {
+      "recorded_sha256": "2155b70e88f2b73934ba805f6be2bfcfa2f9a8b518a5fb967623e8f49043645b",
+      "snapshot": "objects/2155b70e88f2b73934ba805f6be2bfcfa2f9a8b518a5fb967623e8f49043645b",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md": {
+      "recorded_sha256": "b12289b05eeddb1ad35d0a79d02f6ef21c9c29a26da9c054ce10c2bf171d8179",
+      "snapshot": "objects/b12289b05eeddb1ad35d0a79d02f6ef21c9c29a26da9c054ce10c2bf171d8179",
+      "origin": "canonical"
+    },
+    "docs/Engineering Guide/Lifecycles/05 Documents Flow.md": {
+      "recorded_sha256": "c431bb84562f46018df65af737167b94f1dfeb5d2d4ceff069e08d6894927aca",
+      "snapshot": "objects/c431bb84562f46018df65af737167b94f1dfeb5d2d4ceff069e08d6894927aca",
+      "origin": "canonical"
+    },
+    "settings.json": {
+      "recorded_sha256": "f1ae06a32d9d73132b1798b979e54ce07a11b8863c0e085fc7c7b591f70e0d22",
+      "snapshot": "objects/f1ae06a32d9d73132b1798b979e54ce07a11b8863c0e085fc7c7b591f70e0d22",
+      "origin": "canonical"
+    },
+    "docs/.og/cli.mjs": {
+      "recorded_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
+      "snapshot": "objects/6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
+      "origin": "canonical"
+    },
+    "docs/.og/constants.mjs": {
+      "recorded_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
+      "snapshot": "objects/32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
+      "origin": "canonical"
+    },
+    "docs/.og/schema.mjs": {
+      "recorded_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
+      "snapshot": "objects/0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
+      "origin": "canonical"
+    },
+    "docs/.og/utils.mjs": {
+      "recorded_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
+      "snapshot": "objects/72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
+      "origin": "canonical"
+    },
+    "docs/.og/docs.mjs": {
+      "recorded_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
+      "snapshot": "objects/f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
+      "origin": "canonical"
+    },
+    "docs/.og/edges.mjs": {
+      "recorded_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
+      "snapshot": "objects/59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
+      "origin": "canonical"
+    },
+    "docs/.og/docs-operational-graph.sqlite": {
+      "recorded_sha256": "55fd5e9a2c161423e5ecdfc45ec172160762bcb9a3fe461bd72898f546352356",
+      "snapshot": "objects/55fd5e9a2c161423e5ecdfc45ec172160762bcb9a3fe461bd72898f546352356",
+      "origin": "canonical"
+    },
+    "docs/.og/gitignore": {
+      "recorded_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
+      "snapshot": "objects/4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
+      "origin": "canonical"
+    },
+    "SKILL.md": {
+      "recorded_sha256": "eb9ad4757413ed1439944c08b7cc5f67a95071e83ba29c3941408f01c041bf70",
+      "snapshot": "objects/eb9ad4757413ed1439944c08b7cc5f67a95071e83ba29c3941408f01c041bf70",
+      "origin": "canonical-only"
+    },
+    "README.md": {
+      "recorded_sha256": "f510d1f9684f7c92385b4a1666404339bc3a37ba2dc833363e5030facd70e46f",
+      "snapshot": "objects/f510d1f9684f7c92385b4a1666404339bc3a37ba2dc833363e5030facd70e46f",
+      "origin": "canonical-only"
+    },
+    "CHANGELOG.md": {
+      "recorded_sha256": "cedb45017d901fd24148bed5d5a47a26613fa7b5cb5dbb7bbed0e5dff59ef98c",
+      "snapshot": "objects/cedb45017d901fd24148bed5d5a47a26613fa7b5cb5dbb7bbed0e5dff59ef98c",
+      "origin": "canonical-only"
+    },
+    "implementation-harness.md": {
+      "recorded_sha256": "29232df49398f36f0b3ab6ccddb47caedea16c742a3c42d750fb4709b09ff719",
+      "snapshot": "objects/29232df49398f36f0b3ab6ccddb47caedea16c742a3c42d750fb4709b09ff719",
+      "origin": "canonical-only"
+    },
+    "reports/report.template.md": {
+      "recorded_sha256": "ea872fb7376282a1be523f6925572e2b06079ac05d8f2e5b0cbb43e616a5069f",
+      "snapshot": "objects/ea872fb7376282a1be523f6925572e2b06079ac05d8f2e5b0cbb43e616a5069f",
+      "origin": "canonical-only"
+    },
+    "patterns/skill-authoring.md": {
+      "recorded_sha256": "d812020b946e6fe0816cc6ca7eb905d99477d85dea7f2b25880fddd5d0f56f28",
+      "snapshot": "objects/d812020b946e6fe0816cc6ca7eb905d99477d85dea7f2b25880fddd5d0f56f28",
+      "origin": "canonical-only"
+    },
+    "root-instructions/INTERFACE.md": {
+      "recorded_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "snapshot": "objects/71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "origin": "canonical"
+    },
+    "manifest.json": {
+      "recorded_sha256": "6ec1922a44da37c3b4a2394776641faff0e40986f0a5927bd151c4c675f3d659",
+      "snapshot": "objects/6ec1922a44da37c3b4a2394776641faff0e40986f0a5927bd151c4c675f3d659",
+      "origin": "canonical"
+    },
+    "references/00-overview.md": {
+      "recorded_sha256": "c6bddac2410e3c8b6b6ca9c13b99867dd4e2141eafe14784ce27fa46d55ff4eb",
+      "snapshot": "objects/c6bddac2410e3c8b6b6ca9c13b99867dd4e2141eafe14784ce27fa46d55ff4eb",
+      "origin": "canonical-only"
+    },
+    "references/host-capabilities.md": {
+      "recorded_sha256": "f67276e7db7617ffef4c6cd1ca93261e0b26366107726efbee6c8ba986c6be6b",
+      "snapshot": "objects/f67276e7db7617ffef4c6cd1ca93261e0b26366107726efbee6c8ba986c6be6b",
+      "origin": "canonical-only"
+    },
+    "references/reindex-graph.md": {
+      "recorded_sha256": "82ac41b9ece0e95398ec703b044260bbdc79898dfcb91ea72de8c09516cd2395",
+      "snapshot": "objects/82ac41b9ece0e95398ec703b044260bbdc79898dfcb91ea72de8c09516cd2395",
+      "origin": "canonical-only"
+    },
+    "references/launch/01-launch.md": {
+      "recorded_sha256": "46065554d6964cac4e4c3a01e9fc99a7124aa06623973e48993b5b03717f8256",
+      "snapshot": "objects/46065554d6964cac4e4c3a01e9fc99a7124aa06623973e48993b5b03717f8256",
+      "origin": "canonical-only"
+    },
+    "references/launch/01a-launch-plan.md": {
+      "recorded_sha256": "8fda3dc1450984b2fe134854c94e65a8a58d00b36241fbb71e0696b2d5343c06",
+      "snapshot": "objects/8fda3dc1450984b2fe134854c94e65a8a58d00b36241fbb71e0696b2d5343c06",
+      "origin": "canonical-only"
+    },
+    "references/launch/01b-launch-install.md": {
+      "recorded_sha256": "150a0654fdc09c1c461651b82dde433b8be995c232a115709cb5938bf3690c4b",
+      "snapshot": "objects/150a0654fdc09c1c461651b82dde433b8be995c232a115709cb5938bf3690c4b",
+      "origin": "canonical-only"
+    },
+    "references/launch/01c-launch-docs.md": {
+      "recorded_sha256": "478d832d7dc3d11a3b074b02c46138e0a80a07e6b9063f96ebc52d68dce8f2b0",
+      "snapshot": "objects/478d832d7dc3d11a3b074b02c46138e0a80a07e6b9063f96ebc52d68dce8f2b0",
+      "origin": "canonical-only"
+    },
+    "references/launch/01d-launch-graph-verify.md": {
+      "recorded_sha256": "4684f415b0a866ae8f1aaec56982784ef4d297c6fe9cfdf42df5538317ae0c2c",
+      "snapshot": "objects/4684f415b0a866ae8f1aaec56982784ef4d297c6fe9cfdf42df5538317ae0c2c",
+      "origin": "canonical-only"
+    },
+    "references/launch/02-launch-questions.md": {
+      "recorded_sha256": "e37a1ed23bc1177cc958c0ab5dc7d295f6657c8461cf7f68c2411465aac5b0c7",
+      "snapshot": "objects/e37a1ed23bc1177cc958c0ab5dc7d295f6657c8461cf7f68c2411465aac5b0c7",
+      "origin": "canonical-only"
+    },
+    "references/launch/08-provider-launch.md": {
+      "recorded_sha256": "ad757c2d8ab28f99c39555cb17594d2b4685ff0c5116c4e672823face2b0d2ef",
+      "snapshot": "objects/ad757c2d8ab28f99c39555cb17594d2b4685ff0c5116c4e672823face2b0d2ef",
+      "origin": "canonical-only"
+    },
+    "references/patch/03-patch.md": {
+      "recorded_sha256": "ecf753bc72123626b059fb6ac060add5acd8012c9894cdc2611ce7e103c9d9ae",
+      "snapshot": "objects/ecf753bc72123626b059fb6ac060add5acd8012c9894cdc2611ce7e103c9d9ae",
+      "origin": "canonical-only"
+    },
+    "references/patch/04-patch-harvest.md": {
+      "recorded_sha256": "f51888ea08f0f54fa096aa9b7ca20f4fa13ede6e096e041eac7888750597d6f9",
+      "snapshot": "objects/f51888ea08f0f54fa096aa9b7ca20f4fa13ede6e096e041eac7888750597d6f9",
+      "origin": "canonical-only"
+    },
+    "references/patch/05-patch-apply.md": {
+      "recorded_sha256": "cb34ae19e945a4673e5218f475971d7e86684ae80b3de5cfcc991dde5a7747c3",
+      "snapshot": "objects/cb34ae19e945a4673e5218f475971d7e86684ae80b3de5cfcc991dde5a7747c3",
+      "origin": "canonical-only"
+    },
+    "references/patch/06-patch-state.md": {
+      "recorded_sha256": "88fa0991438450259b0faf7a5b830d160bdef89383a3e532321079d94094dde4",
+      "snapshot": "objects/88fa0991438450259b0faf7a5b830d160bdef89383a3e532321079d94094dde4",
+      "origin": "canonical-only"
+    },
+    "references/patch/07-patch-prepare.md": {
+      "recorded_sha256": "c1458e544b344bb83d7839632925c94b1129b662c9633aa48f7cd0ea28a474e3",
+      "snapshot": "objects/c1458e544b344bb83d7839632925c94b1129b662c9633aa48f7cd0ea28a474e3",
+      "origin": "canonical-only"
+    },
+    "scripts/check-mermaid.mjs": {
+      "recorded_sha256": "954291ab2b1a9654c2750992664fdd33e758fb8e5804d0f1a4bdc1826339cd40",
+      "snapshot": "objects/954291ab2b1a9654c2750992664fdd33e758fb8e5804d0f1a4bdc1826339cd40",
+      "origin": "canonical-only"
+    },
+    "scripts/finalize-launch.mjs": {
+      "recorded_sha256": "7021483aabebe008911f665fe222d53bd188c8ed1a89f2fd9e38d92c7f244418",
+      "snapshot": "objects/7021483aabebe008911f665fe222d53bd188c8ed1a89f2fd9e38d92c7f244418",
+      "origin": "canonical-only"
+    },
+    "scripts/materialize-launch.mjs": {
+      "recorded_sha256": "89a67082fadaa4168e1095079cfc7ff02c47475357fbc11ed218780767efb46e",
+      "snapshot": "objects/89a67082fadaa4168e1095079cfc7ff02c47475357fbc11ed218780767efb46e",
+      "origin": "canonical-only"
+    },
+    "scripts/plan-provider-launch.mjs": {
+      "recorded_sha256": "941422ec6dd534442dd2083e6d84c3f94d9bd02a767262e781572cdee5f14bca",
+      "snapshot": "objects/941422ec6dd534442dd2083e6d84c3f94d9bd02a767262e781572cdee5f14bca",
+      "origin": "canonical-only"
+    },
+    "scripts/provider-adapter.mjs": {
+      "recorded_sha256": "6134924a8277ea98726ec930ff21f0144e03fd1fe79f9e29ebf62dd93627ac04",
+      "snapshot": "objects/6134924a8277ea98726ec930ff21f0144e03fd1fe79f9e29ebf62dd93627ac04",
+      "origin": "canonical-only"
+    },
+    "scripts/resolve-base.mjs": {
+      "recorded_sha256": "28b1a128aa512acc11cf29048ea8ff05d547f93dc46f6c55f126c465442a441b",
+      "snapshot": "objects/28b1a128aa512acc11cf29048ea8ff05d547f93dc46f6c55f126c465442a441b",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/agent-format.mjs": {
+      "recorded_sha256": "412ef20ee5e4ed34bd6f018e504d932b578d1282b6fea7089b56efac9895fa01",
+      "snapshot": "objects/412ef20ee5e4ed34bd6f018e504d932b578d1282b6fea7089b56efac9895fa01",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/baseline.mjs": {
+      "recorded_sha256": "19438ab1d4fe8e5f6674bb945fe33e016a8adf42842bd9f3fe1d11e3212476b4",
+      "snapshot": "objects/19438ab1d4fe8e5f6674bb945fe33e016a8adf42842bd9f3fe1d11e3212476b4",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/cli.mjs": {
+      "recorded_sha256": "998aabe42f1c046bba0a9c289b0912c5f70dbadda89378a7b6b13d500f0dc124",
+      "snapshot": "objects/998aabe42f1c046bba0a9c289b0912c5f70dbadda89378a7b6b13d500f0dc124",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/constants.mjs": {
+      "recorded_sha256": "78b489aa53529c736179dec9e39e3b0d62c3ea17a9972755d39defe03fba5c7e",
+      "snapshot": "objects/78b489aa53529c736179dec9e39e3b0d62c3ea17a9972755d39defe03fba5c7e",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/fs-safe.mjs": {
+      "recorded_sha256": "8cb2a8e693e2a4bfb77ecbe7e6984cee1942a3764a69bac2e332f02bdbc448b7",
+      "snapshot": "objects/8cb2a8e693e2a4bfb77ecbe7e6984cee1942a3764a69bac2e332f02bdbc448b7",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/fs-walk.mjs": {
+      "recorded_sha256": "d9608c7681d5683f383c3a8c00d255cb5dc2606cf04e38ed3fb20505f9878b92",
+      "snapshot": "objects/d9608c7681d5683f383c3a8c00d255cb5dc2606cf04e38ed3fb20505f9878b92",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/manifest.mjs": {
+      "recorded_sha256": "4d4da7b53fd2743c97e16ad634489be4257a8c66efe5dec10cc850e1e26226ec",
+      "snapshot": "objects/4d4da7b53fd2743c97e16ad634489be4257a8c66efe5dec10cc850e1e26226ec",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/mcp-config.mjs": {
+      "recorded_sha256": "234761a88a00f5e812e12fd386c4b46ac7e0c56c2fede9ff4ce72042e64da504",
+      "snapshot": "objects/234761a88a00f5e812e12fd386c4b46ac7e0c56c2fede9ff4ce72042e64da504",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/state-root.mjs": {
+      "recorded_sha256": "1e8f355538d1a5d14ea2dff80e4eae1fa1c42fe8d548fe83ef6b9043975e8ea1",
+      "snapshot": "objects/1e8f355538d1a5d14ea2dff80e4eae1fa1c42fe8d548fe83ef6b9043975e8ea1",
+      "origin": "canonical-only"
+    },
+    "scripts/lib/tokens.mjs": {
+      "recorded_sha256": "cb3dbcf405320982a7f6cc1599b38b39306c6625381fdf9b791fb9d756beb0ca",
+      "snapshot": "objects/cb3dbcf405320982a7f6cc1599b38b39306c6625381fdf9b791fb9d756beb0ca",
+      "origin": "canonical-only"
+    },
+    "skills/dev/INTENT.md": {
+      "recorded_sha256": "5e76bf47b7dbdfed00af0bd469414f50d7a7049650e7e6b80da8063340220661",
+      "snapshot": "objects/5e76bf47b7dbdfed00af0bd469414f50d7a7049650e7e6b80da8063340220661",
+      "origin": "canonical"
+    },
+    "agents/architect/INTENT.md": {
+      "recorded_sha256": "4bdd8fe331325845b278a12eb9f7c8ace3ce2b0fe88024a2f53ee095e73dd31c",
+      "snapshot": "objects/4bdd8fe331325845b278a12eb9f7c8ace3ce2b0fe88024a2f53ee095e73dd31c",
+      "origin": "canonical"
+    },
+    "agents/docs-writer/INTENT.md": {
+      "recorded_sha256": "97405e23e62e78bbfbc210a1082d623c0fc1aa0e83bb6e26aab258e545a28dda",
+      "snapshot": "objects/97405e23e62e78bbfbc210a1082d623c0fc1aa0e83bb6e26aab258e545a28dda",
+      "origin": "canonical"
+    },
+    "agents/onboarding/INTENT.md": {
+      "recorded_sha256": "7bf7736e3a1e12befd1486555f53be459a4101ca14a80bdd8d1814bd75470272",
+      "snapshot": "objects/7bf7736e3a1e12befd1486555f53be459a4101ca14a80bdd8d1814bd75470272",
+      "origin": "canonical"
+    },
+    "agents/layer/INTENT.md": {
+      "recorded_sha256": "a935d0562564097be9067cce930fa16063a285006b304c8b6f81f73c730f66b0",
+      "snapshot": "objects/a935d0562564097be9067cce930fa16063a285006b304c8b6f81f73c730f66b0",
+      "origin": "canonical"
+    }
+  },
+  "mappings": {
+    ".claude/skills/dev/interfaces/intent.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/interfaces/intent.md",
+      "canonical_base_sha256": "dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "rendered_base_sha256": "dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "deployed_sha256": "bb269389b3dcb2d82c9876422fb1520508999809acb0922f764078b99284f31e",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/announce-progress.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/announce-progress.md",
+      "canonical_base_sha256": "c55c992a99c1f5ec28ac33ae0181254b1960715820784b638a1a2d3789b6adcf",
+      "rendered_base_sha256": "c55c992a99c1f5ec28ac33ae0181254b1960715820784b638a1a2d3789b6adcf",
+      "deployed_sha256": "c55c992a99c1f5ec28ac33ae0181254b1960715820784b638a1a2d3789b6adcf",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/approval-intelligent.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/approval-intelligent.md",
+      "canonical_base_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "rendered_base_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "deployed_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/approval-sign-off.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/approval-sign-off.md",
+      "canonical_base_sha256": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "rendered_base_sha256": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "deployed_sha256": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/do-report-commit.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/do-report-commit.md",
+      "canonical_base_sha256": "79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "rendered_base_sha256": "79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "deployed_sha256": "32a216597bc18361ec21bae52f23fdc8ab15711ba66faeffdc401806f9e17e1a",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/metrics.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/metrics.md",
+      "canonical_base_sha256": "02984f212928c25b48f3c95bb5837d9bb6913c884443c1fdb8ee97af5836456e",
+      "rendered_base_sha256": "59e330d6cb0d88011397e29008ad8ff711020d5c3a1ca04980029b1f9bced939",
+      "deployed_sha256": "e4fd7425984fbdbbd29342d55bb80a3e32f12cc7fb59cc3a62f1bcbda275aa86",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/phase-sign-off.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/phase-sign-off.md",
+      "canonical_base_sha256": "41d3e3c7aa09478cc4a59d32e49598d52d4107824349abdea2e2b2f0aa8f1087",
+      "rendered_base_sha256": "f152894caa8ea33a10a5dcfcaad4f5b3099bdd3b09c341ff4afe136f03a6a449",
+      "deployed_sha256": "f152894caa8ea33a10a5dcfcaad4f5b3099bdd3b09c341ff4afe136f03a6a449",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/review-gate.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/review-gate.md",
+      "canonical_base_sha256": "233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "rendered_base_sha256": "233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "deployed_sha256": "bc39483d0125afa2e88653a1ca762b547953073df89e0ca85274fcc916e81e53",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/satellite-review.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/satellite-review.md",
+      "canonical_base_sha256": "76e6712baeec0630bfcf887047fe81814cb9bfcbdd48eb8d8871457877b18be8",
+      "rendered_base_sha256": "12f721aaa3601410d71dc6dbd9c22055cc1f57250be1b66a30404fe21d9b3da8",
+      "deployed_sha256": "12f721aaa3601410d71dc6dbd9c22055cc1f57250be1b66a30404fe21d9b3da8",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/session-continuity.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/session-continuity.md",
+      "canonical_base_sha256": "7e2a7c6e597127da093fc229e613b8d02283bd56ceb18f9c87dfd84015571f49",
+      "rendered_base_sha256": "db6c508bf7131704a27ff00c59149dc743636ec8fc9d8153405e8de7d9cd07c8",
+      "deployed_sha256": "db6c508bf7131704a27ff00c59149dc743636ec8fc9d8153405e8de7d9cd07c8",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/task-tracking.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/task-tracking.md",
+      "canonical_base_sha256": "b758a523c0d6b5498481b748c2179c673455ae1416ef2b4f641906624c960670",
+      "rendered_base_sha256": "370497dbd3e59fff784a26f725d3fd5f42f2ef9827628973816f57571db1c444",
+      "deployed_sha256": "370497dbd3e59fff784a26f725d3fd5f42f2ef9827628973816f57571db1c444",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/patterns/write-confirm.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/patterns/write-confirm.md",
+      "canonical_base_sha256": "e5ea574909f7af3148acf5d676619a675019f6fb6652c9fa2347761e9258fdca",
+      "rendered_base_sha256": "e5ea574909f7af3148acf5d676619a675019f6fb6652c9fa2347761e9258fdca",
+      "deployed_sha256": "e5ea574909f7af3148acf5d676619a675019f6fb6652c9fa2347761e9258fdca",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/references/00-router.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/references/00-router.md",
+      "canonical_base_sha256": "c359100eca838f9c18dd0d306f295415e74960c9f297bf0cda5821deb971fb37",
+      "rendered_base_sha256": "c359100eca838f9c18dd0d306f295415e74960c9f297bf0cda5821deb971fb37",
+      "deployed_sha256": "5d60a193d8202d71a0a9117769b7d462d9d04606bd70b0f5938bdcf521e64318",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/references/01-context-gathering.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/references/01-context-gathering.md",
+      "canonical_base_sha256": "62565c40c1616bb25cec11abf497eb8bbadb12c1f4f42ad6d63872c2d1acc55d",
+      "rendered_base_sha256": "46a8a210ca62ba8a4e569270d1b24d295f7f3ae3dad4c84d49ed8dcfc37d932c",
+      "deployed_sha256": "d97f3f83b76ea7fa2defbad901587cee4decc349630724292c57ffcbe79050e5",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/references/02-ceremony.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/references/02-ceremony.md",
+      "canonical_base_sha256": "d50a933e6ff095aacd5148e72b45ca70158846cc2cfab6e0cd8a4a01c77dffe9",
+      "rendered_base_sha256": "a8cd2fd3c052bfb7c266b0447be047e6dc0847acd7df6f8a5cbd25b4103c2223",
+      "deployed_sha256": "1eda649f382bc4511c3e8000667b8b6146c7618a703f6ad9c38d43b2b235db56",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/references/03-plan.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/references/03-plan.md",
+      "canonical_base_sha256": "b7d734c35274293a5cba4570ce45ea83817aaf1f712cbf4cb04cb8f8001d50cd",
+      "rendered_base_sha256": "7e55673e2a1a2f49aced30c7abb98e74985eddc216768e80afd88f3ea2b3dfff",
+      "deployed_sha256": "8bafa3cd50f66146c228ce1ca78ae3698de65e9558048e5491b502e2149fea85",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/references/04-implement.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/references/04-implement.md",
+      "canonical_base_sha256": "fa66c08fec28a01e1d0f62614a2e191134f772200952755ecaa57e87aa890790",
+      "rendered_base_sha256": "40a77b8a0dcf5676f537a32d45477d58d867cd1292165beb15cdcdf4688c06fb",
+      "deployed_sha256": "e3aefa684acb6c982517b8dfd86e6078affd5dedf7820cb03f10986ef2012c4e",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/references/05-test.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/references/05-test.md",
+      "canonical_base_sha256": "dfc251095e51b76dbc83544f25687a13ae715d3944d1de3c50bbf1857b1eb7ea",
+      "rendered_base_sha256": "66d9b049f77fbf5a00b428cd73eb454fa2f22d00b9b543db8f28292f1664ee4f",
+      "deployed_sha256": "4c8b0e7d673bb9eae8c8f9e6024e784c8c2c995d7b826074554b4e1d606dff74",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/references/06-document.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/references/06-document.md",
+      "canonical_base_sha256": "d1685676367e2f372cb9224a86e3388fd783d0e77c69aa0cb90136d8f6afd907",
+      "rendered_base_sha256": "c5f728d0fe1a036439301162dc285dee8387714cf795e4d9e76cc7d7fce6dee3",
+      "deployed_sha256": "bb3c0e8ed4dab667f1fa64fdc5b44be88bce0113b460969928b1c8116127ae1d",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/references/07-completion.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/references/07-completion.md",
+      "canonical_base_sha256": "236173c7501fd432358e42c07c12c9bd1e9fa6592b796229b68621b418bb5dd5",
+      "rendered_base_sha256": "46de553ea463de598bdfdad1eca1af88aef3dff9faf95479c14605f363cf3073",
+      "deployed_sha256": "f27127d856c87fac19954ce7826d8da425b74f1749a295ee3e51bd1e450a22c9",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/scripts/constants.mjs": {
+      "provider": "claude",
+      "canonical": "skills/dev/scripts/constants.mjs",
+      "canonical_base_sha256": "f146f7191dc328a1277d36c6394298b233e87a0aafe27855c14b0500b1d02af3",
+      "rendered_base_sha256": "f146f7191dc328a1277d36c6394298b233e87a0aafe27855c14b0500b1d02af3",
+      "deployed_sha256": "f146f7191dc328a1277d36c6394298b233e87a0aafe27855c14b0500b1d02af3",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/scripts/quality.mjs": {
+      "provider": "claude",
+      "canonical": "skills/dev/scripts/quality.mjs",
+      "canonical_base_sha256": "22056ce878baf70a6effda07fd3e39712308461df45193ebcb32b6228cf07de4",
+      "rendered_base_sha256": "22056ce878baf70a6effda07fd3e39712308461df45193ebcb32b6228cf07de4",
+      "deployed_sha256": "22056ce878baf70a6effda07fd3e39712308461df45193ebcb32b6228cf07de4",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/scripts/quality.test.mjs": {
+      "provider": "claude",
+      "canonical": "skills/dev/scripts/quality.test.mjs",
+      "canonical_base_sha256": "a15dca2ca2ac0d2bcbe115a6e7038dd30f81f523d79e851a6c53448068bd3b6b",
+      "rendered_base_sha256": "a15dca2ca2ac0d2bcbe115a6e7038dd30f81f523d79e851a6c53448068bd3b6b",
+      "deployed_sha256": "a15dca2ca2ac0d2bcbe115a6e7038dd30f81f523d79e851a6c53448068bd3b6b",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/scripts/timing.mjs": {
+      "provider": "claude",
+      "canonical": "skills/dev/scripts/timing.mjs",
+      "canonical_base_sha256": "89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "rendered_base_sha256": "89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "deployed_sha256": "89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/scripts/timing.test.mjs": {
+      "provider": "claude",
+      "canonical": "skills/dev/scripts/timing.test.mjs",
+      "canonical_base_sha256": "7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "rendered_base_sha256": "7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "deployed_sha256": "7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/scripts/utils.mjs": {
+      "provider": "claude",
+      "canonical": "skills/dev/scripts/utils.mjs",
+      "canonical_base_sha256": "3d5ed3bb6cdfaee0ec34f29956cbe6512d95383319680514bf982948e1a520da",
+      "rendered_base_sha256": "3d5ed3bb6cdfaee0ec34f29956cbe6512d95383319680514bf982948e1a520da",
+      "deployed_sha256": "3d5ed3bb6cdfaee0ec34f29956cbe6512d95383319680514bf982948e1a520da",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/SKILL.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/TEMPLATE.md",
+      "canonical_base_sha256": "28c413127e4702732c3e4e02907b8e05f853b9851fdeacced037690345cf564f",
+      "rendered_base_sha256": "c0f5458ed2c6115db3d9623fca294b187b3f4b447a1dcd2fbc647d9f8dd7d13f",
+      "deployed_sha256": "0705749548be57363f74f5062805e5b891eaa0fe9d0db5ac369ce3ff7b38c988",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/templates/plan.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/templates/plan.md",
+      "canonical_base_sha256": "674701ddfe9721f5851e497c81a00e583ddf2594d98598c1ffc9f0a914a70379",
+      "rendered_base_sha256": "4caec20ca1058f443a16f57af9970d1b8409c8e75daa16d31b28ddf632befbfb",
+      "deployed_sha256": "a5fa53c878e2a5204c72276df8cb2aaddd989fede67e6460e8d88ac49585a94d",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/templates/report.md": {
+      "provider": "claude",
+      "canonical": "skills/dev/templates/report.md",
+      "canonical_base_sha256": "76f2871bf75b18d765a1b22bcb382785e070925f34f1bdb7e85024e6f95a4d98",
+      "rendered_base_sha256": "23a02fdeea941e79549bebfa01a5f482e089797b9751e7151e1eda92e54a84b9",
+      "deployed_sha256": "f704bd3c04cc3be76fb9a41c73e8e6b60d7eea77d43d3ef6492a57ffaa6c1b3a",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/templates/stat.json": {
+      "provider": "claude",
+      "canonical": "skills/dev/templates/stat.json",
+      "canonical_base_sha256": "f6f0679edb987e0d8ce630a064987ed79e9657b964cc8d2e6982c6fa279a9f56",
+      "rendered_base_sha256": "f6f0679edb987e0d8ce630a064987ed79e9657b964cc8d2e6982c6fa279a9f56",
+      "deployed_sha256": "f6f0679edb987e0d8ce630a064987ed79e9657b964cc8d2e6982c6fa279a9f56",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/templates/stat.schema.json": {
+      "provider": "claude",
+      "canonical": "skills/dev/templates/stat.schema.json",
+      "canonical_base_sha256": "7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "rendered_base_sha256": "7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "deployed_sha256": "7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/runtime/planning.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/planning.md",
+      "canonical_base_sha256": "513679f6afe3d0575a0b43a48b242249a1b0199608859487e9209e480629364f",
+      "rendered_base_sha256": "513679f6afe3d0575a0b43a48b242249a1b0199608859487e9209e480629364f",
+      "deployed_sha256": "513679f6afe3d0575a0b43a48b242249a1b0199608859487e9209e480629364f",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/runtime/task-tracking.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/task-tracking.md",
+      "canonical_base_sha256": "f9a9c1c384376eedaab5f8bbf1b5aefdb4a1293d3869f5fb2948c3c6215fb752",
+      "rendered_base_sha256": "f9a9c1c384376eedaab5f8bbf1b5aefdb4a1293d3869f5fb2948c3c6215fb752",
+      "deployed_sha256": "f9a9c1c384376eedaab5f8bbf1b5aefdb4a1293d3869f5fb2948c3c6215fb752",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/runtime/delegation.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/delegation.md",
+      "canonical_base_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/runtime/interaction.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/interaction.md",
+      "canonical_base_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "rendered_base_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "deployed_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/runtime/context.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/context.md",
+      "canonical_base_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "rendered_base_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "deployed_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/runtime/browser.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/browser.md",
+      "canonical_base_sha256": "a710499dd875ecf35f2d4cbfdaa635aa2cfbe21bfcf457826a402fbc50ab32bc",
+      "rendered_base_sha256": "a710499dd875ecf35f2d4cbfdaa635aa2cfbe21bfcf457826a402fbc50ab32bc",
+      "deployed_sha256": "a710499dd875ecf35f2d4cbfdaa635aa2cfbe21bfcf457826a402fbc50ab32bc",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/runtime/credentials.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/credentials.md",
+      "canonical_base_sha256": "a6901ab061a8a64b186be662e1be09e53e6fba91d2c6b96400dd901c83e0315d",
+      "rendered_base_sha256": "a6901ab061a8a64b186be662e1be09e53e6fba91d2c6b96400dd901c83e0315d",
+      "deployed_sha256": "a6901ab061a8a64b186be662e1be09e53e6fba91d2c6b96400dd901c83e0315d",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/skills/dev/runtime/review.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/review.md",
+      "canonical_base_sha256": "aed8b9e0c93c4ca309ceaa31f851838406ad80d03bd5cabe6c330b9c73e75740",
+      "rendered_base_sha256": "aed8b9e0c93c4ca309ceaa31f851838406ad80d03bd5cabe6c330b9c73e75740",
+      "deployed_sha256": "aed8b9e0c93c4ca309ceaa31f851838406ad80d03bd5cabe6c330b9c73e75740",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/agents/architect.md": {
+      "provider": "claude",
+      "canonical": "agents/architect/TEMPLATE.md",
+      "canonical_base_sha256": "dd5f42fd3656c971481dd730498de757ee7459dc829dc613002abbaf292bc99b",
+      "rendered_base_sha256": "0218de4c27cbf4e24adf54b7b85625b12ab56b8df1e5908076dba22c50f2564c",
+      "deployed_sha256": "d756a9f149c6439783db4eb20a178a06e01cb5bb8d9d0c9ce540d5d6273df8a8",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/agents/docs-writer.md": {
+      "provider": "claude",
+      "canonical": "agents/docs-writer/TEMPLATE.md",
+      "canonical_base_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "rendered_base_sha256": "3f0c1cc5762f416df23579a92c8783ad7959a8d9d3441d6f5134fd0ecd72fb62",
+      "deployed_sha256": "17b91da0822771538f466e20d61daae094c1772bfbe8a85c72512fa9686894e6",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/agents/onboarding.md": {
+      "provider": "claude",
+      "canonical": "agents/onboarding/TEMPLATE.md",
+      "canonical_base_sha256": "6f7ae96c24797dca51107fde8bda55c1b4cc1de1eb4f341b620aee06b20057d0",
+      "rendered_base_sha256": "45178fda4ee0ea7019fc082961475676583566afe7a3c1626b6c53089ea794b5",
+      "deployed_sha256": "cc9e2cfad76db4bb64649477397c7d382d3934ee63f1f859e456a713c9c51bab",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/agents/domain-dev.md": {
+      "provider": "claude",
+      "canonical": "agents/layer/TEMPLATE.md",
+      "canonical_base_sha256": "b53dc6c4503a9e1cfbf8c7a9621f4aff400e20ca70ba9985734ce7a1ed480144",
+      "rendered_base_sha256": "b577fb40b90f85770359f234f6acb1696cee3234effdea74407846a2e766c708",
+      "deployed_sha256": "75fbc3d8eec3cd7eb9940ea1dfa4b56cca7ba5c7577e46c0daaab6799f3c1627",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/agents/web-app.md": {
+      "provider": "claude",
+      "canonical": "agents/layer/TEMPLATE.md",
+      "canonical_base_sha256": "b53dc6c4503a9e1cfbf8c7a9621f4aff400e20ca70ba9985734ce7a1ed480144",
+      "rendered_base_sha256": "94e70ae81534ce8ffc0f17f662914bd34017f6d8bea58fc1e9214e0584ce28e2",
+      "deployed_sha256": "7bb44df0846e7f6cfb0a08dd530d6c8cc356f992cb5a2db2f30994841da3bc0a",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    ".claude/harness-runtime/delegation.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/delegation.md",
+      "canonical_base_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".claude/harness-runtime/credentials.md": {
+      "provider": "claude",
+      "canonical": "adaptors/claude/credentials.md",
+      "canonical_base_sha256": "a6901ab061a8a64b186be662e1be09e53e6fba91d2c6b96400dd901c83e0315d",
+      "rendered_base_sha256": "a6901ab061a8a64b186be662e1be09e53e6fba91d2c6b96400dd901c83e0315d",
+      "deployed_sha256": "a6901ab061a8a64b186be662e1be09e53e6fba91d2c6b96400dd901c83e0315d",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    ".mcp.json": {
+      "provider": "claude",
+      "canonical": "mcp.json",
+      "canonical_base_sha256": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+      "rendered_base_sha256": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+      "deployed_sha256": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+      "retained_customization": false,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/01 Conventions.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/01 Conventions.md",
+      "canonical_base_sha256": "5154d3786dd6da3f765ecbfb2b6a5143416ac376b3ad3607efdbd464c55d9ee3",
+      "rendered_base_sha256": "5154d3786dd6da3f765ecbfb2b6a5143416ac376b3ad3607efdbd464c55d9ee3",
+      "deployed_sha256": "ae6e36e6673f704600c157ca7a2b83444f5f4f641b9a927058d103750ee8ff54",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/03 Engineer Role.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/03 Engineer Role.md",
+      "canonical_base_sha256": "649ca952e9ba85ca6eec2080893a22a4a1838edfdf23c5efe2b70e142e43cd67",
+      "rendered_base_sha256": "9fdc0b06d2a48d38c981db0abf4466e28bc981a1fb20d1d012920e94b90680db",
+      "deployed_sha256": "85d5c800de05c32de0e05540b2e0c7af647669997953c0b07d35b89388c564dc",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/04 AI Coding Tool Compatibility.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/04 AI Coding Tool Compatibility.md",
+      "canonical_base_sha256": "14957ab8159b84fa6bb335e87ecbf203326ec328ec47c6c828af6fb9b6bf0bbb",
+      "rendered_base_sha256": "14957ab8159b84fa6bb335e87ecbf203326ec328ec47c6c828af6fb9b6bf0bbb",
+      "deployed_sha256": "2b619cfa74dd279ea11f883125e85c466caf71da76198b01d9c34d1022655597",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Documentation/01 Principles.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/Documentation/01 Principles.md",
+      "canonical_base_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
+      "rendered_base_sha256": "a08f99a096cca00a0d2c904936aee93d95b204963b8d7ab8e557db9467e4ef14",
+      "deployed_sha256": "b47ee918ca3346774206f1e87e6ede58bf70e9ad91a2cfc337bc01352ad0b6d8",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Documentation/02 Structure.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/Documentation/02 Structure.md",
+      "canonical_base_sha256": "9c2bf93c76f234c8175e3c4f10d714442f420661301b1439207af602617a1d64",
+      "rendered_base_sha256": "8c75526c86efe8706eb95af91c6e8545153fb0e7812bcdf79f8583b2404889d5",
+      "deployed_sha256": "5ed935de9416aa050f2e1071d80838a16a9f240c3dcc4150352ec8b08db0a703",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Documentation/03 HLD Intent.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/Documentation/03 HLD Intent.md",
+      "canonical_base_sha256": "b713f794c823d6d0342ad8b5b23025984096e1a10ed8d975f5c20eb481888850",
+      "rendered_base_sha256": "b713f794c823d6d0342ad8b5b23025984096e1a10ed8d975f5c20eb481888850",
+      "deployed_sha256": "409393b0d7c07878d17dbea02eed394d20323e3ebe294b73c73bbf6e9639740e",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Documentation/04 LLD Intent.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/Documentation/04 LLD Intent.md",
+      "canonical_base_sha256": "16e1b214034c9100e30b03117412b56ac198bcef97837b1dc7d465f6328107c9",
+      "rendered_base_sha256": "16e1b214034c9100e30b03117412b56ac198bcef97837b1dc7d465f6328107c9",
+      "deployed_sha256": "e1f039fe533bd704088c6f6f288ae5d12678fb43f8d0729fb3a6334a2d2e1bc9",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Documentation/07 Terminology.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/Documentation/07 Terminology.md",
+      "canonical_base_sha256": "02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
+      "rendered_base_sha256": "02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
+      "deployed_sha256": "e761ec4a9fb819ce917a7c6b765b4193602eb3ed6b69cec52e14783aff66573a",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Lifecycles/00 Overview.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/Lifecycles/00 Overview.md",
+      "canonical_base_sha256": "2155b70e88f2b73934ba805f6be2bfcfa2f9a8b518a5fb967623e8f49043645b",
+      "rendered_base_sha256": "08640a15cb275c38f38ccef7e5d77b1612bae1746ea514d7b6c4e058dba1071e",
+      "deployed_sha256": "9edc38ec8c6cf42e5a74a16dc4be0fdfcd1919a29d45ca9e72be0bc34518907b",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+      "canonical_base_sha256": "b12289b05eeddb1ad35d0a79d02f6ef21c9c29a26da9c054ce10c2bf171d8179",
+      "rendered_base_sha256": "9099e634ae89aabd89b0b22410b3c7c7a9b894baa2f640040160684bb76cceed",
+      "deployed_sha256": "e1b804183089119d0d5fe534ff3fc02ae4a3522758376979b5b492afde6adb99",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Lifecycles/05 Documents Flow.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "canonical_base_sha256": "c431bb84562f46018df65af737167b94f1dfeb5d2d4ceff069e08d6894927aca",
+      "rendered_base_sha256": "d0952c4a9939691cc6e80e3c6e71372437d4998e647a5d170485078081db4ee0",
+      "deployed_sha256": "a2b6a337a66f3981550d71b86ed8e6e1d46cb4e8882cbb681550c082b8dbabd2",
+      "retained_customization": true,
+      "harvest_receipt": null
+    },
+    "CLAUDE.md": {
+      "provider": "claude",
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "4d19b2663254dd931d52a8aad93f61c1e99a861781ce862a1af2e11a6e8afe50",
+      "retained_customization": null,
+      "derivation_rule": "Derive claude root instructions from shared confirmed project facts. Preserve existing useful guidance and reference only installed skills and roles. Include an Agents table mapping each actual component, owned paths, specialist identity and responsibilities; never invent fixed component categories.",
+      "harvest_receipt": null
+    },
+    ".claude/settings.json": {
+      "provider": "claude",
+      "canonical": "settings.json",
+      "canonical_base_sha256": "f1ae06a32d9d73132b1798b979e54ce07a11b8863c0e085fc7c7b591f70e0d22",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "c05517529ae59553762597912de956a7ab8731b70a3ff30216200368a569a1b5",
+      "retained_customization": null,
+      "derivation_rule": "Reconcile canonical settings and MCP declarations with existing config. Preserve unrelated settings, hooks, servers and local policy; validate provider syntax.",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "b232dd073cb6f316986d0a537de8c2ea26100d652a68b178460551fcf5b860ba",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/README.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "4ae05781d3faa5c671cb0be373fe4b3de78b2aa3d6cdca4a6ed54f2870607947",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation): LLD registry, one row per verified doc",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Web App/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "d3843a71cbd43fda4fff40e0e17bd9140feef64be927fcba653b4dd746c24192",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Web App/00 Overview.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "6965c4f91c6871bab356723a271ad625d0c7723920c100e74bf58966e71508df",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation): orchestrator-owned component overview",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Web App/Booking Rules.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "251a556839e557aa8ba138f182cdba34792b65641811a3ee4d01a8c2e752e466",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation)",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Web App/Booking Service.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "003a7f41b2abc20189ee0707e28be345e3a2335b8ace51134ff73081f6cf1cad",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation)",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Web App/HTTP API.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "8c3ee154c35f827ca8ca725b35174d01a2132b4d7b129b31c0d2af7c3638068e",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation)",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Web App/Day Schedule UI.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "f9447bbff9dc2c061ebc06b7bd4bc01092f47dfb963aece5d6ce064cb019d03b",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation)",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Web App/Hosting and Configuration.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "0a3774024042eb781d6c58b00b3e9be822367fb45936e5c56dffe64cf8385bf1",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation)",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Web App/Principles and Patterns.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "0b77a7f26caf99f81d6d6850bb9bda4ba5f404e720647b99dbc5e48835b6fa8d",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation): shared backend/data patterns",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Database/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "a4c4d4d8efe32e9131f1a2d86543f44b7313af9e8b695aecf43a4135d55e6fc2",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Database/00 Overview.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "e228991f50f1b879e0a12797c69275e165ac98d3c2bdc262c32e54f7bc257a61",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation): orchestrator-owned component overview",
+      "harvest_receipt": null
+    },
+    "docs/System Architecture (LLD)/Database/Schema.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "4c19f4f6d0c975472fdbe538e6f1ca4d0f868c89631600683256c726a49d2bb9",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.2 layer/component documentation)",
+      "harvest_receipt": null
+    },
+    "docs/Target Architecture (HLD)/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "bbf987d3061f5089694c32a8d42ea232d01187627befe565579904072640fba2",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/Target Architecture (HLD)/README.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "491180f477a178fbdeb76b3b52cd3c4bc0685f3c97a4234e67fe504909d25192",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.3 HLD): version router, active v1",
+      "harvest_receipt": null
+    },
+    "docs/Target Architecture (HLD)/v1/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "b681de61f95ad88423af7a9716390e07656ad0efdbb066946f0b03e362d69f47",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/Target Architecture (HLD)/v1/System Overview.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "f847d74ddd41918658b56676d2b0bcf737a3916c5f10fb746709b37bd6758fdf",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.3 HLD): orchestrator synthesis of verified containers",
+      "harvest_receipt": null
+    },
+    "docs/Target Architecture (HLD)/v1/System Sizing.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "b6d7fbcf4728d976af084ee301df304cf277ee36563bd907393abb515e88070b",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.3 HLD): capacity exercise from Q8 confirmed assumptions",
+      "harvest_receipt": null
+    },
+    "docs/Target Architecture (HLD)/v1/Containers/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "4c4f6cec7fec9e312a9dd00cef3ef98dde781011c9740769f2970078ad857271",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/Target Architecture (HLD)/v1/Containers/Web App.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "443bcdf66903aabc77e5acda9944669a87f6c1098779279af0231239b9ae90df",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.3 HLD)",
+      "harvest_receipt": null
+    },
+    "docs/Target Architecture (HLD)/v1/Containers/Database.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "cb485c339207a16896b93f2ba8ee8a5a7ee3c0403ceec1c5087a1e2d523da71d",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.3 HLD)",
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "27dd2bd90395c55e59fb1e8594fa0d2e4c1cb620d96dff7ceae7e6456ca3f50d",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Documentation/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "0d4c51b2a106dce8871cd39bda5444e5d434d277b3d76f81d4468f6cb37e7d0d",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/Engineering Guide/Lifecycles/index.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "66f41f02156446de8ea2af3a417850d69787f3a7e8a49f9bb78af060a176d280",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout)",
+      "harvest_receipt": null
+    },
+    "docs/README.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "39b3108b9c136ee852f207e96b769a2b93a827da9604d00db88bbc82375828b0",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.4/D.5 indexes): thin docs index",
+      "harvest_receipt": null
+    },
+    "README.md": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "20686e2e5e0c7e76f215575bfefef360ce79cd33d55346544c7bfd36cf123020",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.4/D.5 indexes) + 01d Cleanup: slim root README (developer-authorized), link docs/README.md, Architecture section for the single app",
+      "harvest_receipt": null
+    },
+    "docs/.og/og.config.json": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "retained_customization": null,
+      "derivation_rule": "references/launch/01c-launch-docs.md (D.6 OKF layout): {} (Q10b n/a)",
+      "harvest_receipt": null
+    },
+    "docs/.og/cli.mjs": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/.og/cli.mjs",
+      "canonical_base_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build)",
+      "harvest_receipt": null
+    },
+    "docs/.og/constants.mjs": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/.og/constants.mjs",
+      "canonical_base_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build)",
+      "harvest_receipt": null
+    },
+    "docs/.og/schema.mjs": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/.og/schema.mjs",
+      "canonical_base_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build)",
+      "harvest_receipt": null
+    },
+    "docs/.og/utils.mjs": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/.og/utils.mjs",
+      "canonical_base_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build)",
+      "harvest_receipt": null
+    },
+    "docs/.og/docs.mjs": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/.og/docs.mjs",
+      "canonical_base_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build)",
+      "harvest_receipt": null
+    },
+    "docs/.og/edges.mjs": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/.og/edges.mjs",
+      "canonical_base_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build)",
+      "harvest_receipt": null
+    },
+    "docs/.og/docs-operational-graph.sqlite": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/.og/docs-operational-graph.sqlite",
+      "canonical_base_sha256": "55fd5e9a2c161423e5ecdfc45ec172160762bcb9a3fe461bd72898f546352356",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "4a4726e4ba19f155110db80eb6954dadc5650bcce8bf6bf1922dc3dd6f4a7ac2",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build)",
+      "harvest_receipt": null
+    },
+    "docs/.og/.gitignore": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": "docs/.og/gitignore",
+      "canonical_base_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
+      "rendered_base_sha256": null,
+      "deployed_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build); canonical/manifest.json deployRenames",
+      "harvest_receipt": null
+    },
+    "docs/.og/graph.mmd": {
+      "provider": "shared",
+      "providers": [
+        "claude"
+      ],
+      "canonical": null,
+      "canonical_base_sha256": null,
+      "rendered_base_sha256": null,
+      "deployed_sha256": "0339ef10587c908c69aa1ba0bba68b033cf0203b751701bc855f59a61ec26410",
+      "retained_customization": null,
+      "derivation_rule": "references/reindex-graph.md (Step 0/1 deploy and build): generated by build()",
+      "harvest_receipt": null
+    }
+  }
+}

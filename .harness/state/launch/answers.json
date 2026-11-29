@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "answers": {
+    "Q1": {
+      "question": "Project purpose and why it exists",
+      "value": "A small web app for booking the meeting rooms of one office: a one-day schedule page (rooms as columns, 09:00-19:00 as rows) plus an HTTP API for the same actions. It exists as a sample project for trying the Artisyn implementation harness.",
+      "source": "README.md; developer confirmation (launch run 20261128T163046Z-launch)",
+      "status": "confirmed"
+    },
+    "Q2": {
+      "question": "Languages, frameworks, runtime, datastore, cloud; propose from config. Also detect and confirm the monorepo tool (NX/Turborepo/Lerna/pnpm workspaces/none — single app) and the actual source directory layout (e.g. `apps/` + `libs/`, `apps/` only, `packages/`, no monorepo at all) from lockfiles/config, not from a fixed assumption. This is the authoritative source for `{{CODE_SCAN_TARGET}}` and `{{BUILD_UNIT_LABEL}}`, used by every canonical skill that describes scanning or building the codebase (`dev`, `where-we-are`, `war`) — resolve it once here so those skills don't each invent their own detection or default to NX-specific wording",
+      "value": "C# on .NET 10 (net10.0); ASP.NET Core Blazor Web App (Interactive Server render mode) + minimal API; EF Core 10.0.12 with SQLite; xUnit 2.9.3 tests with Microsoft.AspNetCore.Mvc.Testing. No cloud. No monorepo tool: one .NET solution RoomBooking.slnx with projects under src/ and test projects under tests/. CODE_SCAN_TARGET = the .NET solution `RoomBooking.slnx` (projects under `src/`, test projects under `tests/`); BUILD_UNIT_LABEL = .NET project.",
+      "source": "RoomBooking.slnx; src/RoomBooking.Web/RoomBooking.Web.csproj; src/RoomBooking.Domain/RoomBooking.Domain.csproj; tests/*/*.csproj",
+      "status": "verified"
+    },
+    "Q3": {
+      "question": "Named containers/layers; drives `CONTAINER_LIST` and specialist scope",
+      "value": "C4 containers: Web App (one ASP.NET Core process serving the Blazor UI and the HTTP API; src/RoomBooking.Web + in-process library src/RoomBooking.Domain) and Database (SQLite file roombooking.db). Component specialists: domain (src/RoomBooking.Domain/, tests/RoomBooking.Domain.Tests/) and web (src/RoomBooking.Web/, tests/RoomBooking.Web.Tests/).",
+      "source": "src/RoomBooking.Web/Program.cs; src/RoomBooking.Web/Data/RoomBookingDbContext.cs; README.md (Project layout); developer plan approval",
+      "status": "verified"
+    },
+    "Q4": {
+      "question": "Primary data flow and integrations",
+      "value": "Browser <-> Blazor Server circuit (Home.razor) and HTTP clients -> /api minimal endpoints; both call BookingService, which validates with BookingRules (domain) and reads/writes SQLite through EF Core inside one write transaction for create. No external integrations.",
+      "source": "src/RoomBooking.Web/Components/Pages/Home.razor; src/RoomBooking.Web/Api/BookingEndpoints.cs; src/RoomBooking.Web/Bookings/BookingService.cs",
+      "status": "verified"
+    },
+    "Q5": {
+      "question": "Tracker (Jira/Linear/GitHub Issues/none); ticket prefix, tracker URL, optional Confluence/board details. Resolve actual ticket prefix separately from board URL parameters; never guess IDs",
+      "value": "none",
+      "source": "developer confirmation; no ticket keys in git log",
+      "status": "confirmed"
+    },
+    "Q6": {
+      "question": "Select any nonempty set of Claude, Codex, and Copilot. Record canonical manifest destinations and one root instruction file per selected provider; use one shared bootstrap launch state.",
+      "value": "claude",
+      "source": "developer confirmation (launch run 20261128T163046Z-launch)",
+      "status": "confirmed"
+    },
+    "Q7": {
+      "question": "Commit format, branch naming, build/check commands, guarded commands",
+      "value": "Commit: imperative sentence-case subject, no type prefix, no trailing period (e.g. 'Add booking export'). Branch: <type>/<slug> (e.g. feature/booking-export). Build: dotnet build; test: dotnet test (repo root). Guarded (propose, never run): git commit; git push / merge / rebase / reset; deleting src/RoomBooking.Web/roombooking.db; dotnet run.",
+      "source": "git log; README.md (Run, Test); developer confirmation",
+      "status": "confirmed"
+    },
+    "Q8": {
+      "question": "Confirmed NFR targets: availability, latency, residency, accessibility, cost, etc.; research applicable benchmarks and propose missing targets with sources and measurement conditions; confirm the target set before publishing NFRs. Record sizing workload/scenario assumptions here as well; unresolved proposals stay in the external run/design record",
+      "value": "No NFR targets (Q11 None, no NFR documents). Sizing planning assumptions (small office): about 50 staff, 4 rooms, up to 40 bookings per day, up to 10 people on the schedule page at once.",
+      "source": "developer confirmation",
+      "status": "confirmed"
+    },
+    "Q9": {
+      "question": "Team, pace, risks, other constraints",
+      "value": "Solo developer; harness demo project with no deadline pressure.",
+      "source": "developer confirmation; git log (single author)",
+      "status": "confirmed"
+    },
+    "Q10": {
+      "question": "Enabled Dev/Design/Skill/Architecture lifecycles; default all, Dev required",
+      "value": "Dev only",
+      "source": "developer confirmation",
+      "status": "confirmed"
+    },
+    "Q10b": {
+      "question": "If Design: Project-scoped (default), Product-context-scoped, or Two-track; propose from detected shared docs",
+      "value": "not applicable (Design lifecycle disabled)",
+      "source": "Q10",
+      "status": "confirmed"
+    },
+    "Q10c": {
+      "question": "If Product-context or Two-track: the shared folder's path under `project:docs/` (e.g. `docs/Harness`), or `none`; propose the detected folder or `docs/Product Context`. Record the path itself, not a description: OG writes it to `docs/.og/og.config.json` as `productDir`",
+      "value": "none (Design lifecycle disabled; og.config.json is {})",
+      "source": "Q10",
+      "status": "confirmed"
+    },
+    "Q11": {
+      "question": "Azure/AWS/GCP/custom WAF with explicit pillars, or None; governs assessments and NFR output",
+      "value": "None",
+      "source": "developer confirmation; no cloud deployment evidence",
+      "status": "confirmed"
+    }
+  }
+}
