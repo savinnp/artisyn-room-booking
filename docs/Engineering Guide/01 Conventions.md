@@ -3,9 +3,9 @@ id: 028f0622
 type: Guide
 title: Code Conventions
 description: The coding, testing and collaboration rules this repository follows, each with the file that shows it and whether a tool enforces it.
-tags: [conventions, csharp, dotnet, blazor, ef-core, testing, commits]
+tags: [conventions, csharp, dotnet, blazor, ef-core, testing, commits, git, line-endings]
 generated: { by: artisyn-harness/4.2, at: 2026-11-28T17:05:00Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-28T17:47:52Z }
+updated: { by: artisyn-harness/4.2, at: 2026-11-29T19:11:15Z }
 ---
 
 # Code Conventions
@@ -13,8 +13,9 @@ updated: { by: artisyn-harness/4.2, at: 2026-11-28T17:47:52Z }
 Write a change the way the surrounding code is already written. Each rule below names
 its scope, a file that shows it, and how it holds: **observed** (a pattern across the
 existing code, not checked by a tool), **decision** (confirmed by the developer at
-launch), **harness rule** (set by the installed `/dev` skill) or **checked** (a
-command fails or reports otherwise). Exceptions are listed with the rule.
+launch), **harness rule** (set by the installed `/dev` skill), **configured** (a tracked
+file makes a tool apply it) or **checked** (a command fails or reports otherwise).
+Exceptions are listed with the rule.
 
 ## Projects and dependencies
 
@@ -82,3 +83,9 @@ linter, formatter, `.editorconfig` or pre-commit hook is configured; do not assu
 | Commit scope | One .NET project or concern per plan step, and so per commit | `.claude/skills/dev/references/03-plan.md` (Plan Step 2) | harness rule |
 | Branches | `<type>/<slug>` with type `feature`, `fix`, `docs` or `chore` | launch answer Q7; [CLAUDE.md](../../CLAUDE.md) | decision |
 | Guarded commands | The assistant proposes and never runs: `git commit`; `git push`, `git merge`, `git rebase`, `git reset`; deleting `src/RoomBooking.Web/roombooking.db`; `dotnet run` | launch answer Q7; [CLAUDE.md](../../CLAUDE.md) | decision (no permission rule in `.claude/settings.json` enforces it) |
+| Line endings | Git never converts LF to CRLF on checkout, on any platform and whatever `core.autocrlf` is set to; new text files are committed with LF. Exception: `*.sqlite` files, such as the generated `docs/.og/docs-operational-graph.sqlite`, are binary: no line-ending conversion, no text diff, no merge | [.gitattributes](../../.gitattributes) | configured; `git check-attr eol -- <file>` reports `lf` |
+
+LF checkouts keep the committed harness package working: its scripts split agent
+frontmatter on `\n` only (`agentFields` in
+`.claude/skills/implementation-harness/scripts/lib/agent-format.mjs`), so a CRLF
+checkout makes every canonical agent template fail with `Unsupported agent frontmatter`.

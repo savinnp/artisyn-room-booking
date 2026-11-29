@@ -1,0 +1,7 @@
+# Check text files out with LF on every platform. The committed harness package parses its own
+# Markdown and scripts, and Git for Windows' default core.autocrlf=true would otherwise check them
+# out with CRLF, which breaks the harness scripts that read agent frontmatter.
+* text=auto eol=lf
+
+# The docs operational graph is a generated SQLite file: never a text diff, never merged.
+*.sqlite binary
