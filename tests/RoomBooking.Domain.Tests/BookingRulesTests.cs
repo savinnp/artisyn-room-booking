@@ -109,17 +109,79 @@ public class BookingRulesTests
     }
 
     [Theory]
-    [InlineData("09:00", "10:00")] // ends when the existing booking starts
     [InlineData("11:00", "12:00")] // starts when the existing booking ends
-    public void Back_to_back_bookings_are_allowed(string start, string end)
+    [InlineData("11:05", "12:00")] // starts 5 minutes after it ends
+    [InlineData("09:00", "10:00")] // ends when the existing booking starts
+    [InlineData("09:00", "09:55")] // ends 5 minutes before it starts
+    public void Booking_less_than_10_minutes_from_another_in_the_same_room_is_rejected(string start, string end)
+    {
+        var error = Assert.Single(Validate(Request(start, end), Existing("10:00", "11:00")));
+
+        Assert.Equal(BookingErrorCode.GapTooShort, error.Code);
+        Assert.Equal(
+            "The room is booked from 10:00 to 11:00 (\"Existing meeting\"); " +
+            "bookings of the same room need at least 10 minutes between them.",
+            error.Message);
+    }
+
+    [Theory]
+    [InlineData("11:10", "12:00")] // starts 10 minutes after the existing booking ends
+    [InlineData("09:00", "09:50")] // ends 10 minutes before it starts
+    public void Booking_10_minutes_from_another_in_the_same_room_is_allowed(string start, string end)
     {
         Assert.Empty(Validate(Request(start, end), Existing("10:00", "11:00")));
+    }
+
+    [Fact]
+    public void Overlap_is_reported_instead_of_the_gap()
+    {
+        // Overlaps 10:00–11:00 and ends 5 minutes before 11:30–12:00.
+        var error = Assert.Single(Validate(Request("10:30", "11:25"),
+            Existing("10:00", "11:00"), Existing("11:30", "12:00")));
+
+        Assert.Equal(BookingErrorCode.Overlap, error.Code);
+        Assert.Equal("The room is already booked from 10:00 to 11:00 (\"Existing meeting\").", error.Message);
+    }
+
+    [Fact]
+    public void Overlap_is_reported_instead_of_the_gap_when_the_too_close_booking_is_earlier()
+    {
+        // Starts 5 minutes after 09:00–09:55 ends and overlaps 10:30–11:00.
+        var error = Assert.Single(Validate(Request("10:00", "10:45"),
+            Existing("09:00", "09:55"), Existing("10:30", "11:00")));
+
+        Assert.Equal(BookingErrorCode.Overlap, error.Code);
+        Assert.Equal("The room is already booked from 10:30 to 11:00 (\"Existing meeting\").", error.Message);
     }
 
     [Fact]
     public void Booking_at_the_same_time_in_another_room_is_allowed()
     {
         Assert.Empty(Validate(Request("10:00", "11:00"), Existing("10:00", "11:00", roomId: OtherRoomId)));
+    }
+
+    [Fact]
+    public void Booking_next_to_another_in_another_room_is_allowed()
+    {
+        Assert.Empty(Validate(Request("11:00", "12:00"), Existing("10:00", "11:00", roomId: OtherRoomId)));
+    }
+
+    [Fact]
+    public void Minimum_gap_is_10_minutes()
+    {
+        Assert.Equal(TimeSpan.FromMinutes(10), BookingRules.MinimumGap);
+    }
+
+    [Fact]
+    public void Gap_window_is_clamped_to_the_date_range()
+    {
+        var earliest = BookingRules.WithMinimumGap(DateTime.MinValue, DateTime.MinValue.AddHours(1));
+        var latest = BookingRules.WithMinimumGap(DateTime.MaxValue.AddHours(-1), DateTime.MaxValue.AddMinutes(-5));
+
+        Assert.Equal(DateTime.MinValue, earliest.Start);
+        Assert.Equal(DateTime.MinValue.AddHours(1).AddMinutes(10), earliest.End);
+        Assert.Equal(DateTime.MaxValue.AddHours(-1).AddMinutes(-10), latest.Start);
+        Assert.Equal(DateTime.MaxValue, latest.End);
     }
 
     [Theory]
