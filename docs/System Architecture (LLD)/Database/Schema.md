@@ -5,7 +5,7 @@ title: Database Schema
 description: The Rooms and Bookings tables as EF Core maps them in RoomBookingDbContext — columns, lengths, key, index, seed data and how they are queried.
 tags: [lld, database, schema, sqlite, ef-core, seed-data]
 generated: { by: artisyn-harness/4.2, at: 2026-11-28T17:06:00Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-28T17:47:52Z }
+updated: { by: process:dev-document, at: 2026-11-30T18:49:33Z }
 ---
 
 # Database Schema
@@ -65,16 +65,16 @@ erDiagram
 | ----- | ----- | ---- | ------ |
 | List rooms | all `Rooms` ordered by `Id` | primary key | [BookingService.cs:19](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
 | Bookings of a day | `Start >= day AND Start < next day`, ordered by `Start`, `RoomId` | none leads with `Start`; the only secondary index is `(RoomId, Start)` | [BookingService.cs:29-32](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
-| Room exists | `Rooms.Any(Id = RoomId)` | primary key | [BookingService.cs:44](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
-| Possible overlaps | `RoomId = r AND Start < end AND start < End` | `(RoomId, Start)` | [BookingService.cs:49-51](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
-| Insert booking | one row, then commit | — | [BookingService.cs:67-69](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
-| Delete booking | `DELETE WHERE Id = id` (`ExecuteDeleteAsync`) | primary key | [BookingService.cs:78](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
+| Room exists | `Rooms.Any(Id = RoomId)` | primary key | [BookingService.cs:45](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
+| Possible conflicts (overlap or within the minimum gap) | `RoomId = r AND Start < windowEnd AND windowStart < End`, where `(windowStart, windowEnd)` = `BookingRules.WithMinimumGap(start, end)`, the request widened by 10 minutes on both sides, sent as two parameters | `(RoomId, Start)` | [BookingService.cs:52-55](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
+| Insert booking | one row, then commit | — | [BookingService.cs:71-73](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
+| Delete booking | `DELETE WHERE Id = id` (`ExecuteDeleteAsync`) | primary key | [BookingService.cs:82](../../../src/RoomBooking.Web/Bookings/BookingService.cs) |
 
 ## Constraints
 
 - **No migrations.** The schema exists only as the EF Core model plus
   `EnsureCreatedAsync`; an existing file is never altered.
-- **No uniqueness on time slots.** Overlaps are prevented by the create transaction and
-  `BookingRules`, not by a database constraint.
+- **No uniqueness on time slots.** Overlaps and gaps shorter than the minimum gap are
+  prevented by the create transaction and `BookingRules`, not by a database constraint.
 - **Times are stored as given**, without conversion or offset.
 - Owner: `@web-app`.
