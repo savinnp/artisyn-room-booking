@@ -17,7 +17,7 @@ Owns the booking domain: the `Room` and `Booking` entities, `BookingRequest`, `B
 
 - Apply only the detected language, framework, build and check rules above; do not assume TypeScript, Nx, Yarn, `src/`, or `package.json`.
 - Follow these profile and project rules: keep the library free of ASP.NET Core, EF Core and `RoomBooking.Web` references; times are office-local `DateTime` values with no UTC offset and no conversion; times inside user-facing messages are formatted with `CultureInfo.InvariantCulture` so they never depend on the server culture, while integers are interpolated directly; `BookingRules.Validate` returns every broken rule as a list instead of throwing
-- Apply these layer-specific enforcement rules: bookings are half-open intervals `[Start, End)`, so back-to-back bookings never overlap; overlap is checked only when the interval is valid on its own; every rule change gets a case in `tests/RoomBooking.Domain.Tests/BookingRulesTests.cs`; `BookingRules.TitleMaxLength` and `OrganizerMaxLength` stay the single source for the EF Core column lengths and the UI `maxlength`
+- Apply these layer-specific enforcement rules: bookings are half-open intervals `[Start, End)`, so back-to-back bookings never overlap, but a new one breaks the 10-minute `MinimumGap`; overlap and the gap are checked only when the interval is valid on its own; every rule change gets a case in `tests/RoomBooking.Domain.Tests/BookingRulesTests.cs`; `BookingRules.TitleMaxLength` and `OrganizerMaxLength` stay the single source for the EF Core column lengths and the UI `maxlength`
 - Suggest commit subjects in the repository format: imperative, sentence case, no type prefix, no trailing period (`docs/Engineering Guide/01 Conventions.md`).
 
 ## Satellite review

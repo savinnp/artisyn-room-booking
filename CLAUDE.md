@@ -47,8 +47,9 @@ No non-functional requirement documents exist: no Well-Architected framework was
 selected. Planning capacity is in the active version's `System Sizing.md`. Two
 constraints shape everyday decisions:
 
-- The overlap check and the insert run in one SQLite `BEGIN IMMEDIATE` transaction;
-  keep them together so two requests cannot create overlapping bookings.
+- The overlap and minimum-gap check and the insert run in one SQLite `BEGIN IMMEDIATE`
+  transaction; keep them together so two requests cannot create overlapping bookings
+  or bookings closer than the minimum gap.
 - The schema has no migrations. A data-model change means the developer deletes the
   local database file before running the app.
 
