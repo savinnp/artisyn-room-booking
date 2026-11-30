@@ -16,9 +16,9 @@ docs listed under "Who and what is affected". No approved design exists for this
 ## Problem
 
 Today a room can be booked back to back: one meeting ends at 11:00 and the next starts at
-11:00 in the same room ([BookingRules.cs:52-57](../../../../src/RoomBooking.Domain/BookingRules.cs),
+11:00 in the same room ([BookingRules.cs:52-57](../../../../../src/RoomBooking.Domain/BookingRules.cs),
 test `Back_to_back_bookings_are_allowed` in
-[BookingRulesTests.cs:111-117](../../../../tests/RoomBooking.Domain.Tests/BookingRulesTests.cs)).
+[BookingRulesTests.cs:111-117](../../../../../tests/RoomBooking.Domain.Tests/BookingRulesTests.cs)).
 The developer wants a 10-minute gap between bookings of the same room.
 
 ## What better looks like
@@ -38,7 +38,7 @@ minutes before, another booking of the same room. In the developer's words:
 ## Who and what is affected
 
 - **People:** anyone booking a room, on the schedule page or through the HTTP API.
-- **HLD container:** Web App only ([Web App](../../../Target%20Architecture%20%28HLD%29/v1/Containers/Web%20App.md)),
+- **HLD container:** Web App only ([Web App](../../../../Target%20Architecture%20%28HLD%29/v1/Containers/Web%20App.md)),
   which holds both the booking rules (`src/RoomBooking.Domain`) and `BookingService`
   (`src/RoomBooking.Web`). The Database container keeps its schema; only the query the Web App
   sends changes. The scope maps cleanly to one container.
@@ -46,10 +46,10 @@ minutes before, another booking of the same room. In the developer's words:
   API tests).
 - **Docs that say back-to-back bookings are allowed** (named by the developer, confirmed by the
   docs graph search for "back-to-back"):
-  [Terminology](../../../Engineering%20Guide/Documentation/07%20Terminology.md),
-  [LLD Booking Rules](../../../System%20Architecture%20%28LLD%29/Web%20App/Booking%20Rules.md),
-  [HLD v1 System Overview](../../../Target%20Architecture%20%28HLD%29/v1/System%20Overview.md),
-  [HLD v1 Web App container](../../../Target%20Architecture%20%28HLD%29/v1/Containers/Web%20App.md).
+  [Terminology](../../../../Engineering%20Guide/Documentation/07%20Terminology.md),
+  [LLD Booking Rules](../../../../System%20Architecture%20%28LLD%29/Web%20App/Booking%20Rules.md),
+  [HLD v1 System Overview](../../../../Target%20Architecture%20%28HLD%29/v1/System%20Overview.md),
+  [HLD v1 Web App container](../../../../Target%20Architecture%20%28HLD%29/v1/Containers/Web%20App.md).
 
 ## Out of scope
 
@@ -64,24 +64,24 @@ minutes before, another booking of the same room. In the developer's words:
 - "Both overlap spots change together: the rule in BookingRules and the database pre-filter in
   BookingService.CreateAsync, which must also fetch bookings that are within the gap. The check
   and the insert stay in the same transaction." Today the pre-filter
-  ([BookingService.cs:49-51](../../../../src/RoomBooking.Web/Bookings/BookingService.cs)) does
+  ([BookingService.cs:49-51](../../../../../src/RoomBooking.Web/Bookings/BookingService.cs)) does
   not fetch a 10:00-11:00 booking for a new 11:05-12:00 request at all.
 - "A service or API test fails if only the rule changes (existing 10:00-11:00, new 11:05-12:00
   in the same room returns 409)."
 - No schema change, so the developer does not need to delete `roombooking.db`.
 - Project conventions hold: office-local times without offsets, invariant-culture formatting of
-  times in messages ([CLAUDE.md](../../../../CLAUDE.md)).
+  times in messages ([CLAUDE.md](../../../../../CLAUDE.md)).
 
 ## Open questions
 
-1. **Capacity figures.** [System Sizing](../../../Target%20Architecture%20%28HLD%29/v1/System%20Sizing.md)
+1. **Capacity figures.** [System Sizing](../../../../Target%20Architecture%20%28HLD%29/v1/System%20Sizing.md)
    says four rooms allow at most 160 bookings a day (600 min ÷ 15 min per room), and
-   [System Overview](../../../Target%20Architecture%20%28HLD%29/v1/System%20Overview.md) repeats
+   [System Overview](../../../../Target%20Architecture%20%28HLD%29/v1/System%20Overview.md) repeats
    160. With a 10-minute gap one room fits 24 bookings a day (15 + 10 + 15 + … ≤ 600 min), so
    four rooms fit 96, and the planned 40 a day uses about 42 % instead of 25 %. Update these
    figures in this story?
-2. **Pre-filter descriptions.** [LLD Schema](../../../System%20Architecture%20%28LLD%29/Database/Schema.md)
-   (query table, "Possible overlaps") and [LLD Booking Service](../../../System%20Architecture%20%28LLD%29/Web%20App/Booking%20Service.md)
+2. **Pre-filter descriptions.** [LLD Schema](../../../../System%20Architecture%20%28LLD%29/Database/Schema.md)
+   (query table, "Possible overlaps") and [LLD Booking Service](../../../../System%20Architecture%20%28LLD%29/Web%20App/Booking%20Service.md)
    describe the pre-filter query that this story changes. Update them in this story too?
 3. **Message for a real overlap.** When the new booking actually intersects an existing one
    (10:30-11:30 against 10:00-11:00), keep today's message "The room is already booked from

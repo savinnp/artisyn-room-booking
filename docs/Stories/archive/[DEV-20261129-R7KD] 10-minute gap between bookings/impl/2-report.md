@@ -15,8 +15,8 @@ updated: { by: process:dev-context, at: 2026-11-29T21:06:31Z }
 | Branch | `feature/booking-gap`                                                                                          |
 | PR     | —                                                                                                              |
 | Author | savinnp                                                                                                        |
-| Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                    |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 Task tracking: the Claude desktop app's task list (`update_plan`) mirrors the seven stages; this report is authoritative.
 
@@ -40,7 +40,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 14m 46s · Wait: 20h 55m 49s · Unclassified: 3m 6s
+Observed work: 1h 16m 39s · Wait: 20h 59m 54s · Unclassified: 1m 55s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,8 +49,8 @@ Observed work: 1h 14m 46s · Wait: 20h 55m 49s · Unclassified: 3m 6s
 | plan | 2026-11-29T21:12:06.994Z | 2026-11-30T17:56:48.997Z | 20h 44m 42s | 12m 28s | 20h 32m 14s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-11-30T17:56:49.182Z | 2026-11-30T18:32:53.446Z | 36m 4s | 19m 21s | 14m 50s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 | test | 2026-11-30T18:32:53.590Z | 2026-11-30T18:45:03.620Z | 12m 10s | 8m 29s | 3m 42s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | 2026-11-30T18:45:03.742Z | unavailable | unavailable | 32m 58s | 1m 32s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| document | 2026-11-30T18:45:03.742Z | 2026-11-30T19:21:50.280Z | 36m 47s | 34m 9s | 2m 37s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| completion | 2026-11-30T19:21:50.437Z | 2026-11-30T19:25:31.346Z | 3m 41s | 42s | 2m 59s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 
 Quality (recorded inventory): findings 38 · open 0 · PR findings 10 · critical 0 · debt 2 · tests written 28 · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -60,7 +60,7 @@ Quality (recorded inventory): findings 38 · open 0 · PR findings 10 · critica
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 14m 46s · Wait: 20h 55m 49s · Unclassified: 3m 6s
+Observed work: 1h 16m 39s · Wait: 20h 59m 54s · Unclassified: 1m 55s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -279,3 +279,16 @@ identified, not that docs were skipped; say so in a line below the table. -->
 
 | Date | Phase | Human time | AI tokens | Notes |
 | ---- | ----- | ---------- | --------- | ----- |
+
+## Completion
+
+- **Date:** 2026-11-30
+- **Archive:** `docs/Stories/archive/[DEV-20261129-R7KD] 10-minute gap between bookings/` (moved with
+  `git mv`; the 13 relative links in `0-intent.md` gained one `../` and all resolve)
+- **Tech debt kept here** (no issue tracker): TD-1 (day listing throws on 9999-12-31), TD-2 (grid
+  not reloaded after a conflict); both owned by the developer, each with a next action
+- **Close decision:** closed by the developer on 2026-11-30 ("Yes, close it"); TD-1 and TD-2 stay
+  open in this report
+- **PR title:** `Require a 10-minute gap between bookings of the same room`
+- **External actions:** push `feature/booking-gap` and open the PR, both by the developer (`git push`
+  is guarded); the PR link goes into the PR row above

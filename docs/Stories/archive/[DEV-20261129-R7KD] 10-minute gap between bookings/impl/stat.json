@@ -7,7 +7,7 @@
   "ticket_created_at": null,
   "ticket_created_source": null,
   "started_at": "2026-11-29T21:07:04.512Z",
-  "completed_at": null,
+  "completed_at": "2026-11-30T19:25:31.515Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -84,22 +84,30 @@
     },
     {
       "id": "document",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "617af974-3b16-43c3-8535-5ec3b98ccc17",
           "started_at": "2026-11-30T18:45:03.742Z",
-          "ended_at": null,
+          "ended_at": "2026-11-30T19:21:50.280Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "619684c7-b0e9-46ac-b544-8f44df281ab8",
+          "started_at": "2026-11-30T19:21:50.437Z",
+          "ended_at": "2026-11-30T19:25:31.346Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     }
   ],
@@ -1015,8 +1023,42 @@
       "reason": "user_input",
       "detail": "Awaiting Document commits",
       "started_at": "2026-11-30T19:20:44.943Z",
-      "ended_at": null,
-      "last_observed_at": "2026-11-30T19:20:44.943Z"
+      "ended_at": "2026-11-30T19:21:50.280Z",
+      "last_observed_at": "2026-11-30T19:21:50.280Z"
+    },
+    {
+      "id": "a34015c4-922f-41ef-8906-6026e3ba76c8",
+      "stage_id": "completion",
+      "stage_attempt_id": "619684c7-b0e9-46ac-b544-8f44df281ab8",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T19:21:50.437Z",
+      "ended_at": "2026-11-30T19:22:27.266Z",
+      "last_observed_at": "2026-11-30T19:22:27.266Z"
+    },
+    {
+      "id": "89f26808-c9cc-4b94-add5-1312c9f478f5",
+      "stage_id": "completion",
+      "stage_attempt_id": "619684c7-b0e9-46ac-b544-8f44df281ab8",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-11-30T19:22:27.266Z",
+      "ended_at": "2026-11-30T19:25:26.402Z",
+      "last_observed_at": "2026-11-30T19:25:26.402Z"
+    },
+    {
+      "id": "b6453a98-2f96-4fec-b126-9eb468945e77",
+      "stage_id": "completion",
+      "stage_attempt_id": "619684c7-b0e9-46ac-b544-8f44df281ab8",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T19:25:26.402Z",
+      "ended_at": "2026-11-30T19:25:31.346Z",
+      "last_observed_at": "2026-11-30T19:25:31.346Z"
     }
   ],
   "checks": [
@@ -1533,21 +1575,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "619684c7-b0e9-46ac-b544-8f44df281ab8",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-30T19:25:26.544Z",
+      "ended_at": "2026-11-30T19:25:26.544Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied 'Yes, close it': close DEV-20261129-R7KD with TD-1 and TD-2 kept in the archived report",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-11-30T19:20:44.944Z",
+    "as_of": "2026-11-30T19:25:31.655Z",
     "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 4557.005999999999,
-    "observed_wait_seconds": 75349.122,
+    "cycle_time_seconds": 80307.003,
+    "observed_work_seconds": 4598.7789999999995,
+    "observed_wait_seconds": 75593.595,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0.001,
-    "unclassified_seconds": 114.43799999999848,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 114.76400000001013,
     "rework_seconds": 154.48700000000002,
     "blocked_seconds": 517.625,
-    "approval_wait_seconds": 74319.929,
+    "approval_wait_seconds": 74499.065,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.8,
     "human_reported_seconds": null,
@@ -1556,7 +1613,7 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-11-30T19:20:44.806Z",
+    "as_of": "2026-11-30T19:25:31.651Z",
     "source": "2-report.md",
     "source_sha256": "0452021c4e3f9e6b5019d4936811df2c5062dc0e4f226ae7e50f907c35b2457d",
     "findings": {
