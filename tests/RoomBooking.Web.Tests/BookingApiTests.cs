@@ -114,15 +114,33 @@ public sealed class BookingApiTests : IDisposable
     [InlineData("09:00", "09:55")] // ends 5 minutes before it starts
     public async Task Booking_less_than_10_minutes_from_another_in_the_same_room_returns_409(string start, string end)
     {
+        const string message =
+            "The room is booked from 10:00 to 11:00 (\"Standup\"); " +
+            "bookings of the same room need at least 10 minutes between them.";
         await CreateAsync(NewBooking(start: "10:00", end: "11:00", title: "Standup"));
 
         var problem = await ReadProblemAsync(await PostAsync(NewBooking(start: start, end: end)), HttpStatusCode.Conflict);
 
         Assert.Equal("Booking conflict", problem.Title);
-        Assert.Equal(
+        Assert.Equal([message], problem.Errors);
+        Assert.Equal(message, problem.Detail);
+        Assert.Single(await GetBookingsAsync(Day));
+    }
+
+    [Fact]
+    public async Task Booking_with_a_gap_conflict_and_a_broken_rule_returns_409_with_all_messages()
+    {
+        // Any conflict makes the status 409, but every broken rule is still listed; text errors come first.
+        const string topicMessage = "A topic is required.";
+        const string gapMessage =
             "The room is booked from 10:00 to 11:00 (\"Standup\"); " +
-            "bookings of the same room need at least 10 minutes between them.",
-            problem.Detail);
+            "bookings of the same room need at least 10 minutes between them.";
+        await CreateAsync(NewBooking(start: "10:00", end: "11:00", title: "Standup"));
+
+        var problem = await ReadProblemAsync(await PostAsync(NewBooking(start: "11:05", end: "12:00", title: null)), HttpStatusCode.Conflict);
+
+        Assert.Equal([topicMessage, gapMessage], problem.Errors);
+        Assert.Equal($"{topicMessage} {gapMessage}", problem.Detail);
         Assert.Single(await GetBookingsAsync(Day));
     }
 
