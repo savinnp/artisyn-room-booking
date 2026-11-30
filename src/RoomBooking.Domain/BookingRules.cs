@@ -9,6 +9,7 @@ public static class BookingRules
     public static readonly TimeOnly OpeningTime = new(9, 0);
     public static readonly TimeOnly ClosingTime = new(19, 0);
     public static readonly TimeSpan MinimumDuration = TimeSpan.FromMinutes(15);
+    /// <summary>Minimum free time between two bookings of the same room; a gap of exactly this length is allowed.</summary>
     public static readonly TimeSpan MinimumGap = TimeSpan.FromMinutes(10);
 
     public const int TitleMaxLength = 200;
@@ -19,8 +20,8 @@ public static class BookingRules
     /// <param name="existingBookings">
     /// Bookings that already exist. The caller must pass every booking of the same room that intersects
     /// <see cref="WithMinimumGap"/>(<c>request.Start</c>, <c>request.End</c>), so that both overlaps and bookings
-    /// less than <see cref="MinimumGap"/> away are found. Bookings of other rooms are ignored, so the caller may pass
-    /// more than needed.
+    /// less than <see cref="MinimumGap"/> away are found. Other bookings (other rooms, or farther away than the gap)
+    /// are ignored, so the caller may pass more than needed.
     /// </param>
     /// <returns>Every broken rule; an empty list means the booking is valid.</returns>
     public static IReadOnlyList<BookingError> Validate(BookingRequest request, IEnumerable<Booking> existingBookings)
