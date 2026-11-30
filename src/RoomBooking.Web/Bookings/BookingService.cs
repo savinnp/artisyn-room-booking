@@ -7,7 +7,7 @@ namespace RoomBooking.Web.Bookings;
 /// <summary>Outcome of <see cref="BookingService.CreateAsync"/>.</summary>
 public sealed record CreateBookingResult(Booking? Booking, IReadOnlyList<BookingError> Errors)
 {
-    public bool IsConflict => Errors.Any(e => e.Code == BookingErrorCode.Overlap);
+    public bool IsConflict => Errors.Any(e => e.Code is BookingErrorCode.Overlap or BookingErrorCode.GapTooShort);
 }
 
 /// <summary>Room and booking operations shared by the Blazor UI and the HTTP API.</summary>
@@ -37,7 +37,8 @@ public sealed class BookingService(IDbContextFactory<RoomBookingDbContext> dbFac
         await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
 
         // SQLite starts this transaction with BEGIN IMMEDIATE, which takes the write lock up front.
-        // That makes "check for overlaps, then insert" atomic, so two concurrent requests cannot double-book a room.
+        // That makes "check for overlaps and the minimum gap, then insert" atomic, so two concurrent requests
+        // cannot double-book a room or book it closer than the minimum gap.
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
 
         var errors = new List<BookingError>();
@@ -46,11 +47,14 @@ public sealed class BookingService(IDbContextFactory<RoomBookingDbContext> dbFac
             errors.Add(new BookingError(BookingErrorCode.UnknownRoom, $"Room {request.RoomId} does not exist."));
         }
 
-        var possiblyOverlapping = await db.Bookings.AsNoTracking()
-            .Where(b => b.RoomId == request.RoomId && b.Start < request.End && request.Start < b.End)
+        // Validate only sees the bookings passed to it, so fetch those within the minimum gap too, not just overlaps.
+        // The window is computed here so EF Core sends it as two SQL parameters.
+        var (windowStart, windowEnd) = BookingRules.WithMinimumGap(request.Start, request.End);
+        var nearbyBookings = await db.Bookings.AsNoTracking()
+            .Where(b => b.RoomId == request.RoomId && b.Start < windowEnd && windowStart < b.End)
             .ToListAsync(cancellationToken);
 
-        errors.AddRange(BookingRules.Validate(request, possiblyOverlapping));
+        errors.AddRange(BookingRules.Validate(request, nearbyBookings));
         if (errors.Count > 0)
         {
             return new CreateBookingResult(null, errors);
