@@ -5,7 +5,7 @@ title: Web App — Component Overview
 description: The components inside the Web App container, what each owns, how a request moves between them, and which doc covers each one.
 tags: [lld, web-app, components, blazor, minimal-api, ef-core]
 generated: { by: artisyn-harness/4.2, at: 2026-11-28T17:06:00Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-28T17:54:56Z }
+updated: { by: process:dev-document, at: 2026-11-30T18:49:33Z }
 ---
 
 # Web App — Component Overview
@@ -38,7 +38,7 @@ flowchart TB
     C -->|"GET/POST/DELETE /api/*"| API
     UI -->|"GetRooms · GetBookings\nCreate · Delete"| SVC
     API -->|"same calls"| SVC
-    SVC -->|"Validate(request, overlapping)"| RULES
+    SVC -->|"WithMinimumGap(start, end)\nValidate(request, nearby bookings)"| RULES
     SVC -->|"one context per call\n(IDbContextFactory)"| DATA
     DATA -->|"EF Core SQL"| DB
     HOST -.->|"registers services, maps UI and /api,\ncreates the schema"| SVC
@@ -91,13 +91,16 @@ sequenceDiagram
     C->>A: POST /api/bookings {roomId,title,organizer,start,end}
     A->>A: required fields, no UTC offset
     A->>S: CreateAsync(BookingRequest)
-    S->>D: BEGIN (write lock), room exists?, overlapping bookings
-    S->>R: Validate(request, overlapping)
+    S->>D: BEGIN (write lock), room exists?
+    S->>R: WithMinimumGap(start, end)
+    R-->>S: window (start − 10 min, end + 10 min)
+    S->>D: same-room bookings that intersect the window
+    S->>R: Validate(request, nearby bookings)
     alt no errors
         S->>D: INSERT booking, COMMIT
         S-->>A: Booking
         A-->>C: 201 BookingDto
-    else rule broken or overlap
+    else rule broken, overlap or minimum gap broken
         S-->>A: errors (transaction rolled back on dispose)
         A-->>C: 400 or 409 ProblemDetails
     end

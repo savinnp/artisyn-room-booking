@@ -36,6 +36,17 @@ dotnet test
 - `tests/RoomBooking.Domain.Tests`: the booking rules.
 - `tests/RoomBooking.Web.Tests`: the HTTP API, run in memory with `WebApplicationFactory` against a temporary SQLite file per test.
 
+## Try the 10-minute gap
+
+A new booking must leave at least 10 minutes free before and after any other booking of the same room.
+
+1. Run the app (see [Run](#run)) and open <http://localhost:5080>.
+2. Book Oak, 10:00–11:00.
+3. Book Oak, 11:05–12:00: the page shows "…bookings of the same room need at least 10 minutes between them." and adds nothing.
+4. Book Oak, 11:10–12:00: accepted. Maple, 11:00–12:00 is accepted too (another room).
+
+Through the HTTP API the rejected case returns 409 "Booking conflict" (see the [HTTP API](docs/System%20Architecture%20%28LLD%29/Web%20App/HTTP%20API.md)).
+
 ## Assumptions
 
 One time zone with no UTC offsets, any day bookable, no migrations, no sign-in: the

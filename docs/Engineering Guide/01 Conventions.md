@@ -5,7 +5,7 @@ title: Code Conventions
 description: The coding, testing and collaboration rules this repository follows, each with the file that shows it and whether a tool enforces it.
 tags: [conventions, csharp, dotnet, blazor, ef-core, testing, commits, git, line-endings]
 generated: { by: artisyn-harness/4.2, at: 2026-11-28T17:05:00Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-29T19:11:15Z }
+updated: { by: process:dev-document, at: 2026-11-30T18:49:33Z }
 ---
 
 # Code Conventions
@@ -56,11 +56,11 @@ flowchart LR
 | Scope | Rule | Source | Holds |
 | ----- | ---- | ------ | ----- |
 | Times | Booking times are office-local `DateTime` values with no UTC offset and no conversion. The API rejects a time whose `Kind` is not `Unspecified` | [Booking.cs](../../src/RoomBooking.Domain/Booking.cs), [BookingEndpoints.cs](../../src/RoomBooking.Web/Api/BookingEndpoints.cs) | observed; API rejection tested |
-| Formatting | Dates, times, non-integer numbers in inline CSS and times inside rule messages use `CultureInfo.InvariantCulture`. Integers (length limits and ids in messages, `--room-count`, seat counts) are interpolated directly. Non-negative integers print the same in every culture; the 404 and unknown-room messages echo the requested id, which can be negative | [BookingRules.cs](../../src/RoomBooking.Domain/BookingRules.cs), [Home.razor](../../src/RoomBooking.Web/Components/Pages/Home.razor) | observed |
+| Formatting | Dates, times, non-integer numbers in inline CSS, and times and minute counts inside rule messages use `CultureInfo.InvariantCulture`. Integers (length limits and ids in messages, `--room-count`, seat counts) are interpolated directly. Non-negative integers print the same in every culture; the 404 and unknown-room messages echo the requested id, which can be negative | [BookingRules.cs](../../src/RoomBooking.Domain/BookingRules.cs), [Home.razor](../../src/RoomBooking.Web/Components/Pages/Home.razor) | observed |
 | Limits | `BookingRules.TitleMaxLength` and `OrganizerMaxLength` are the single source for column lengths and the form's `maxlength` | [RoomBookingDbContext.cs](../../src/RoomBooking.Web/Data/RoomBookingDbContext.cs), [Home.razor](../../src/RoomBooking.Web/Components/Pages/Home.razor) | observed |
 | Validation | Rules return every broken rule as a `BookingError(Code, Message)` list instead of throwing; the message is a full sentence shown to the user as is | [BookingRules.cs](../../src/RoomBooking.Domain/BookingRules.cs), [BookingError.cs](../../src/RoomBooking.Domain/BookingError.cs) | observed |
-| HTTP errors | Endpoint errors are ProblemDetails with all messages joined in `detail` and listed in `errors`: 400 invalid input or unknown room, 404 unknown booking, 409 overlap. Framework errors (malformed JSON, unknown `/api` route) are ProblemDetails without an `errors` list | [BookingEndpoints.cs](../../src/RoomBooking.Web/Api/BookingEndpoints.cs), [Program.cs:36-38](../../src/RoomBooking.Web/Program.cs) | observed; tested in [BookingApiTests.cs](../../tests/RoomBooking.Web.Tests/BookingApiTests.cs) |
-| Data access | One `DbContext` per operation from `IDbContextFactory<RoomBookingDbContext>`; reads use `AsNoTracking()`; delete uses `ExecuteDeleteAsync`; create checks overlap and inserts inside one transaction | [BookingService.cs](../../src/RoomBooking.Web/Bookings/BookingService.cs) | observed; concurrency tested |
+| HTTP errors | Endpoint errors are ProblemDetails with all messages joined in `detail` and listed in `errors`: 400 invalid input or unknown room, 404 unknown booking, 409 overlap or less than the minimum gap from another booking of the same room. Framework errors (malformed JSON, unknown `/api` route) are ProblemDetails without an `errors` list | [BookingEndpoints.cs](../../src/RoomBooking.Web/Api/BookingEndpoints.cs), [Program.cs:36-38](../../src/RoomBooking.Web/Program.cs) | observed; tested in [BookingApiTests.cs](../../tests/RoomBooking.Web.Tests/BookingApiTests.cs) |
+| Data access | One `DbContext` per operation from `IDbContextFactory<RoomBookingDbContext>`; reads use `AsNoTracking()`; delete uses `ExecuteDeleteAsync`; create checks overlap and the minimum gap and inserts inside one transaction | [BookingService.cs](../../src/RoomBooking.Web/Bookings/BookingService.cs) | observed; concurrency tested for same-slot creates; the gap check runs under the same lock |
 | Schema | The schema comes from `EnsureCreatedAsync` at startup and `HasData` seeds the rooms; there are no migrations | [Program.cs](../../src/RoomBooking.Web/Program.cs), [RoomBookingDbContext.cs](../../src/RoomBooking.Web/Data/RoomBookingDbContext.cs) | observed |
 | Configuration | The database path is `ConnectionStrings:RoomBooking`; a relative path resolves against the content root. The only environment value in code is the local default `Data Source=roombooking.db`, which mirrors `appsettings.json` | [appsettings.json](../../src/RoomBooking.Web/appsettings.json), [Program.cs:56](../../src/RoomBooking.Web/Program.cs) | observed; `CLAUDE.md` keeps "no new environment values in code" as a hard stop |
 
@@ -69,7 +69,7 @@ flowchart LR
 | Scope | Rule | Source | Holds |
 | ----- | ---- | ------ | ----- |
 | All tests | xUnit `[Fact]` and `[Theory]` with `[InlineData]`; method names are underscore sentences stating the behavior (`Overlapping_booking_in_the_same_room_returns_409`) | [BookingRulesTests.cs](../../tests/RoomBooking.Domain.Tests/BookingRulesTests.cs), [BookingApiTests.cs](../../tests/RoomBooking.Web.Tests/BookingApiTests.cs) | observed |
-| Domain tests | Call `BookingRules.Validate` directly on a fixed future day and assert the error code, and for most rules the exact message | [BookingRulesTests.cs](../../tests/RoomBooking.Domain.Tests/BookingRulesTests.cs) | observed |
+| Domain tests | Call `BookingRules.Validate` directly on a fixed future day and assert the error code, and for most rules the exact message. Two cases check the `MinimumGap` constant and how `WithMinimumGap` clamps at the edges of the `DateTime` range | [BookingRulesTests.cs](../../tests/RoomBooking.Domain.Tests/BookingRulesTests.cs) | observed |
 | API tests | Each test class instance gets its own `RoomBookingAppFactory`: the real app in memory against a temporary SQLite file, deleted on dispose | [RoomBookingAppFactory.cs](../../tests/RoomBooking.Web.Tests/RoomBookingAppFactory.cs) | observed |
 
 Run the checks from the repository root: `dotnet build`, then `dotnet test`. No
