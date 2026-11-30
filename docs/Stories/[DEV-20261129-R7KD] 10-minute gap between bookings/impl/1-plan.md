@@ -1,4 +1,5 @@
 ---
+id: 6446ec40
 type: Implementation Plan
 title: DEV-20261129-R7KD 10-minute gap between bookings - Plan
 description: How the 10-minute gap between bookings of the same room is built - one window helper shared by the booking rule and the service pre-filter, a new conflict code, tests before behaviour.

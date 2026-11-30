@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-11-29T21:06:31Z }
 | PR     | —                                                                                                              |
 | Author | savinnp                                                                                                        |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
 
 Task tracking: the Claude desktop app's task list (`update_plan`) mirrors the seven stages; this report is authoritative.
 
@@ -24,11 +24,11 @@ Task tracking: the Claude desktop app's task list (`update_plan`) mirrors the se
 
 | #   | Step | Status | Notes | Test | Docs |
 | --- | ---- | ------ | ----- | ---- | ---- |
-| 1   | Domain: gap contract (`MinimumGap`, `GapTooShort`, `WithMinimumGap`) | ✅ Done | `@domain-dev`; 2 files; build 0 warnings, 48/48 tests as on the baseline | ✅ |      |
-| 2   | Tests: domain gap cases | ✅ Done | `@domain-dev`; 34 cases, 3 red as planned (gap not in `Validate` yet), 31 green; review fix RF-014/015 → 36 green; Test-stage fix RF-018..021 → 43 green | ✅ |      |
-| 3   | Tests: API gap cases | ✅ Done | `@web-app`; 29 cases, 3 red as planned (201 instead of 409), 26 green; review fix RF-014/016 → 30 green; Test-stage fix RF-024/025 → 31 green | ✅ |      |
-| 4   | Domain: the gap rule in `Validate` | ✅ Done | `@domain-dev`; domain 34/34; API gap cases still red (AC-6 rule-only evidence); overlap search restructured, same behaviour; AC-6 rerun on `e789e41` in Test | ✅ |      |
-| 5   | Web: pre-filter and 409 in `BookingService` | ✅ Done | `@web-app`; build 0 warnings; 63/63 tests (34 + 29); AC-7/AC-9 inspected; `@architect` review: go; AC-10 on the page in Test | ✅ |      |
+| 1   | Domain: gap contract (`MinimumGap`, `GapTooShort`, `WithMinimumGap`) | ✅ Done | `@domain-dev`; 2 files; build 0 warnings, 48/48 tests as on the baseline | ✅ | ✅ |
+| 2   | Tests: domain gap cases | ✅ Done | `@domain-dev`; 34 cases, 3 red as planned (gap not in `Validate` yet), 31 green; review fix RF-014/015 → 36 green; Test-stage fix RF-018..021 → 43 green | ✅ | ✅ |
+| 3   | Tests: API gap cases | ✅ Done | `@web-app`; 29 cases, 3 red as planned (201 instead of 409), 26 green; review fix RF-014/016 → 30 green; Test-stage fix RF-024/025 → 31 green | ✅ | ✅ |
+| 4   | Domain: the gap rule in `Validate` | ✅ Done | `@domain-dev`; domain 34/34; API gap cases still red (AC-6 rule-only evidence); overlap search restructured, same behaviour; AC-6 rerun on `e789e41` in Test | ✅ | ✅ |
+| 5   | Web: pre-filter and 409 in `BookingService` | ✅ Done | `@web-app`; build 0 warnings; 63/63 tests (34 + 29); AC-7/AC-9 inspected; `@architect` review: go; AC-10 on the page in Test | ✅ | ✅ |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -40,7 +40,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 41m 42s · Wait: 20h 52m 44s · Unclassified: 2m 0s
+Observed work: 1h 14m 46s · Wait: 20h 55m 49s · Unclassified: 3m 6s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,11 +48,11 @@ Observed work: 41m 42s · Wait: 20h 52m 44s · Unclassified: 2m 0s
 | ceremony | 2026-11-29T21:09:21.871Z | 2026-11-29T21:12:06.618Z | 2m 45s | 17s | 2m 28s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-11-29T21:12:06.994Z | 2026-11-30T17:56:48.997Z | 20h 44m 42s | 12m 28s | 20h 32m 14s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-11-30T17:56:49.182Z | 2026-11-30T18:32:53.446Z | 36m 4s | 19m 21s | 14m 50s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
-| test | 2026-11-30T18:32:53.590Z | unavailable | unavailable | 8m 23s | 2m 8s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| test | 2026-11-30T18:32:53.590Z | 2026-11-30T18:45:03.620Z | 12m 10s | 8m 29s | 3m 42s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| document | 2026-11-30T18:45:03.742Z | unavailable | unavailable | 32m 58s | 1m 32s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 27 · open 1 · PR findings 10 · critical 0 · debt 2 · tests written 28 · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 38 · open 0 · PR findings 10 · critical 0 · debt 2 · tests written 28 · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -60,7 +60,7 @@ Quality (recorded inventory): findings 27 · open 1 · PR findings 10 · critica
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 41m 42s · Wait: 20h 52m 44s · Unclassified: 2m 0s
+Observed work: 1h 14m 46s · Wait: 20h 55m 49s · Unclassified: 3m 6s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Observed work: 41m 42s · Wait: 20h 52m 44s · Unclassified: 2m 0s
 
 | ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
 | --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
-| RF-001 | plan | plan-audit | deviation | contradiction | medium | introduced | The story changes two settled HLD v1 decisions: "back-to-back allowed" and "Four rooms give at most 160 bookings per day" | HLD v1 System Overview.md:77; HLD v1 Containers/Web App.md:69; System Sizing.md:57 | open | — | Authorised by the developer: the story request requires updating System Overview and the Web App container; intent answer 1 "Да на все три" (2026-11-29) adds the capacity figures. Resolves to doc-updated when the Document stage has updated the HLD |
+| RF-001 | plan | plan-audit; hld-audit | deviation | contradiction | medium | introduced | The story changes two settled HLD v1 decisions: "back-to-back allowed" and "Four rooms give at most 160 bookings per day" | HLD v1 System Overview.md:77; HLD v1 Containers/Web App.md:69; System Sizing.md:57. Document-stage audit confirmed it in code (BookingRules.cs:13, 54-65; BookingService.cs:52-55) and found it also stales System Overview.md:16 ("no target decision differs"), HLD README.md:17 (v1 row), Containers/Web App.md:51, 62 | doc-updated | — | Authorised by the developer: the story request requires updating System Overview and the Web App container; intent answer 1 "Да на все три" (2026-11-29) adds the capacity figures. Document stage: `@docs-writer` updated the HLD README, System Overview, System Sizing, Web App and Database containers; `@architect` consistency review clean after round 3 |
 | RF-002 | plan | plan-audit | docs | — | low | introduced | The plan's doc list missed four docs that describe the changed behaviour | LLD Web App/00 Overview.md:41, 94-102; Principles and Patterns.md:29-37, 65-66; HLD Containers/Database.md:39, 55; 01 Conventions.md:60, 62, 63 | fixed | — | Auto-applied to 1-plan.md Solution (docs list), no scope change; plan approved by the developer ("Plan OK, go") |
 | RF-003 | plan | plan-audit | docs | — | low | introduced | The doc list only partly covered stale spots inside the docs it named (sequence, transaction row, sizing summary and formula, code and test counts) | System Overview.md:56, 63-64, 78; System Sizing.md:13-14, 57, 72-73; Booking Rules.md:48, 97; HTTP API.md:105 | fixed | — | Auto-applied to 1-plan.md Solution (docs list), no scope change; plan approved by the developer ("Plan OK, go") |
 | RF-004 | plan | plan-audit | design | — | low | introduced | The `existingBookings` param doc does not say what the caller must include once the gap exists | BookingRules.cs:18-20 | fixed | — | Auto-applied: Step 4 now updates the `<param>` (every same-room booking intersecting `WithMinimumGap`); plan approved by the developer |
@@ -102,6 +102,17 @@ Observed work: 41m 42s · Wait: 20h 52m 44s · Unclassified: 2m 0s
 | RF-025 | test | pr-review | improve | — | low | introduced | No API test covers a conflict together with a broken rule (409 wins, all messages listed); pre-existing for `Overlap`, extended to `GapTooShort` | BookingService.cs:10; HTTP API.md:92 | fixed | — | Developer: "Fix all, defer TD-2". `@web-app` added `Booking_with_a_gap_conflict_and_a_broken_rule_returns_409_with_all_messages`; API 31/31 |
 | RF-026 | test | pr-review | improve | — | info | pre-existing | After a failed create the page does not reload bookings, so a conflict message can name a booking someone else added that the grid does not show yet | Home.razor:181-185 | tech-debt | TD-2 | Outside this story (UI unchanged by intent). Deferral authorised by the developer ("Fix all, defer TD-2", 2026-11-30) |
 | RF-027 | test | pr-review | performance | — | info | pre-existing | The pre-filter has no lower bound on `Start`, so each create reads the room's whole booking history under the write lock | BookingService.cs:53-55; System Sizing.md:57-58 | accepted | — | Ruled out at the planned scale: ≤ 40 bookings a day, about 3,650 rows per room per year (System Sizing); the plan kept the query shape on purpose; the architect review reached the same conclusion |
+| RF-028 | document | hld-audit | deviation | extension | low | introduced | A second cause for 409 "Booking conflict": `GapTooShort`, with its own message; the HLD book sequence names only the overlap | System Overview.md:63-64; Containers/Web App.md:51; BookingService.cs:10; BookingEndpoints.cs:67-68 | doc-updated | — | Requested by the developer in the intent ("The API keeps 409 Conflict for this case"). System Overview book sequence and Web App container Book flow now name the gap as a 409 cause; consistency review clean after round 3 |
+| RF-029 | document | doc-consistency | docs | — | low | introduced | Booking Rules check 8 says "overlaps the request widened by the minimum gap"; "overlap" means intersecting bookings only | Booking Rules.md:70; Terminology "Overlap" | doc-updated | — | Fixed by `@docs-writer`, confirmed by `@architect` (round 2; RF-034 in round 3). Routine fix via `@docs-writer`: "intersects the request widened" |
+| RF-030 | document | doc-consistency | docs | — | low | introduced | Conventions "Data access" marks the gap check "concurrency tested", but the concurrency test sends identical slots only (RF-011) | 01 Conventions.md:63; BookingApiTests.cs:271-280 | doc-updated | — | Fixed by `@docs-writer`, confirmed by `@architect` (round 2; RF-034 in round 3). Routine fix: "observed; concurrency tested for same-slot creates; the gap check runs under the same lock" |
+| RF-031 | document | doc-consistency | docs | — | info | introduced | The Web App Overview request-path sequence omits the `WithMinimumGap` call its flowchart shows | 00 Overview.md:41, 94-95 | doc-updated | — | Fixed by `@docs-writer`, confirmed by `@architect` (round 2; RF-034 in round 3). Routine fix: add the call to the sequence |
+| RF-032 | document | doc-consistency | docs | — | info | introduced | The HLD README v1 note drops the room scope ("between bookings") | HLD README.md:17 | doc-updated | — | Fixed by `@docs-writer`, confirmed by `@architect` (round 2; RF-034 in round 3). Routine fix: "between bookings of the same room" |
+| RF-033 | document | doc-consistency | docs | — | info | introduced | Conventions "Formatting" names times only; the gap message also formats a minute count invariantly | 01 Conventions.md:59; BookingRules.cs:63 | doc-updated | — | Fixed by `@docs-writer`, confirmed by `@architect` (round 2; RF-034 in round 3). Routine fix: "times and minute counts inside rule messages" |
+| RF-034 | document | doc-consistency | docs | — | info | introduced | Conventions "Domain tests" says tests call `Validate`; two cases call `MinimumGap` / `WithMinimumGap` | 01 Conventions.md:72; BookingRulesTests.cs:207-223 | doc-updated | — | Fixed by `@docs-writer`, confirmed by `@architect` (round 2; RF-034 in round 3). Routine fix: mention `WithMinimumGap`. Round 2 (`doc-consistency`): the first wording was inaccurate (the two cases check the constant and the clamp, not `Validate` on the fixed day); re-fixed with the reviewer's exact text |
+| RF-035 | document | doc-consistency | docs | — | info | pre-existing | Booking Rules text-check citations are uneven (renumbered, not introduced, by this story) | Booking Rules.md:61-64 | doc-updated | — | Fixed by `@docs-writer`, confirmed by `@architect` (round 2; RF-034 in round 3). Routine fix: cite 31-32/33-34 plus 88-94 or 95-98 per rule |
+| RF-036 | document | doc-consistency | docs | — | info | pre-existing | The HLD book sequence lists "rule broken → 400" before the conflict branch, though a conflict wins (409) when both happen | System Overview.md:62-65; BookingEndpoints.cs:67-69 | doc-updated | — | Fixed by `@docs-writer`, confirmed by `@architect` (round 2; RF-034 in round 3). Routine fix: conflict branch first, "409 even with other errors" |
+| RF-037 | document | doc-consistency | docs | — | info | introduced | Harness files outside `docs/` still describe the transaction as "the overlap check and the insert" and the guard as "overlap is checked only when…", without the minimum gap | CLAUDE.md:50-51; .claude/agents/web-app.md:20; .claude/agents/domain-dev.md:20 | fixed | — | Developer chose "Approve, fix both" (2026-11-30): the three sentences now name the minimum-gap check (CLAUDE.md:50-52; web-app.md:19-20; domain-dev.md:20), LF line endings kept (0 CR bytes) |
+| RF-038 | document | doc-consistency | docs | — | low | introduced | This first story created the `docs/Stories/` bundle without a root `index.md` (`okf_version: '0.2'`), which Documentation Principles require; `node docs/.og/cli.mjs check` reports `unversionedBundles: docs/Stories` | `cli.mjs check` output; 01 Principles.md ("`index.md` is navigation") | fixed | — | Developer chose "Approve, fix both": `@docs-writer` created `docs/Stories/index.md` (`okf_version: '0.2'`, `# Stories`, no bullets: no docs sit directly in the folder); `cli.mjs check` now reports 0 in every count |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -233,6 +244,30 @@ output and the diff supporting Written. Historical failed runs remain in stat.ch
 
 | Doc / section | Tier | Action | Why | Done |
 | ------------- | ---- | ------ | --- | ---- |
+| `Target Architecture (HLD)/README.md` → v1 row | HLD | updated | v1 now includes the 10-minute gap (RF-001) | ✅ |
+| `Target Architecture (HLD)/v1/System Overview.md` → intro, book sequence, Settled decisions (rules, transaction) | HLD | updated | Settled decisions changed (RF-001); 409 for a gap (RF-028); plan Solution | ✅ |
+| `Target Architecture (HLD)/v1/System Sizing.md` → summary, Inputs, Room capacity, Sensitivity | HLD | updated | 160 → 96 bookings a day for new bookings (RF-001, intent answer 1) | ✅ |
+| `Target Architecture (HLD)/v1/Containers/Web App.md` → Book flow, Database boundary, Constraints | HLD | updated | Rules constraint and gap check in the transaction (RF-001, RF-028) | ✅ |
+| `Target Architecture (HLD)/v1/Containers/Database.md` → Book flow, Constraints | HLD | updated | Pre-filter fetches bookings within the gap (plan Step 5, RF-001) | ✅ |
+| `System Architecture (LLD)/Web App/Booking Rules.md` | LLD | updated | `MinimumGap`, `WithMinimumGap`, `GapTooShort`, rule 8, contracts, counts (plan Steps 1, 4; RF-003; Step 4 note) | ✅ |
+| `System Architecture (LLD)/Web App/Booking Service.md` | LLD | updated | Pre-filter window, `IsConflict`, create flow, concurrency constraint (plan Step 5; RF-003; Test-stage note) | ✅ |
+| `System Architecture (LLD)/Web App/HTTP API.md` | LLD | updated | 409 for an overlap or a gap; sequence branch; test count (plan Step 5; RF-003; Test-stage note) | ✅ |
+| `System Architecture (LLD)/Web App/00 Overview.md` | LLD | updated | `Validate` input and request path (RF-002) | ✅ |
+| `System Architecture (LLD)/Web App/Principles and Patterns.md` | LLD | updated | Validation flow, layered validation, limits (RF-002) | ✅ |
+| `System Architecture (LLD)/Database/Schema.md` → Queries | LLD | updated | "Possible overlaps" query now uses the gap window (plan Step 5, RF-002) | ✅ |
+| `Engineering Guide/01 Conventions.md` → HTTP errors, Data access | Eng Guide | updated | 409 and the create check now cover the gap (RF-002); the Limits row stays (text-length limits only, `docs-writer`'s call) | ✅ |
+| `Engineering Guide/Documentation/07 Terminology.md` | Eng Guide | updated | New term "minimum gap"; back-to-back and overlap definitions (intent; plan Solution) | ✅ |
+
+No change: root `README.md` (names no booking rule), LLD Day Schedule UI (shows rule messages generically), Hosting and Configuration (no new key), Lifecycles/01 Dev Lifecycle (its "overlap"/"409" matches are unrelated).
+Also updated by `@docs-writer`: the Web App LLD `index.md` bullet for Booking Service (its
+description changed). Graph: each of the 13 docs re-indexed and linked from `1-plan.md`
+(`impl-to-hld` / `impl-to-lld` / `impl-to-engineering-guide`), all calls ok. The first `index`
+call stamped `id: 6446ec40` into `1-plan.md`'s frontmatter: the graph tool assigns ids on first
+index (Documentation Principles); the plan's content is unchanged.
+Consistency review: `@architect` round 1 raised RF-029..RF-037, round 2 confirmed seven fixes and
+reopened RF-034's wording, round 3 was clean. Outside `docs/`: `CLAUDE.md` and two agent files
+updated for RF-037; `docs/Stories/index.md` created for RF-038. Final `node docs/.og/cli.mjs
+check`: 0 missing fields, 0 broken index entries, 0 unversioned bundles, 0 frontmatter errors.
 
 <!-- Written by the Document stage (references/06-document.md Step 3) before any doc
 is touched; Done is ticked as @docs-writer returns each row. Tier is one from

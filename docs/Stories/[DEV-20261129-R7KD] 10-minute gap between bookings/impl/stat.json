@@ -70,22 +70,30 @@
     },
     {
       "id": "test",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "a4e1c321-4cad-4077-882e-3a8b43581dc0",
           "started_at": "2026-11-30T18:32:53.590Z",
-          "ended_at": null,
+          "ended_at": "2026-11-30T18:45:03.620Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "document",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "617af974-3b16-43c3-8535-5ec3b98ccc17",
+          "started_at": "2026-11-30T18:45:03.742Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -961,8 +969,54 @@
       "reason": "user_input",
       "detail": "Awaiting Test commits",
       "started_at": "2026-11-30T18:43:30.577Z",
+      "ended_at": "2026-11-30T18:45:03.620Z",
+      "last_observed_at": "2026-11-30T18:45:03.620Z"
+    },
+    {
+      "id": "f485bee9-7839-480e-a629-b9815fc91947",
+      "stage_id": "document",
+      "stage_attempt_id": "617af974-3b16-43c3-8535-5ec3b98ccc17",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T18:45:03.742Z",
+      "ended_at": "2026-11-30T19:18:01.387Z",
+      "last_observed_at": "2026-11-30T19:18:01.387Z"
+    },
+    {
+      "id": "bb4f98b3-2599-4dea-8e00-252de703e6c0",
+      "stage_id": "document",
+      "stage_attempt_id": "617af974-3b16-43c3-8535-5ec3b98ccc17",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Document sign-off with RF-037 and RF-038 decisions",
+      "started_at": "2026-11-30T19:18:01.387Z",
+      "ended_at": "2026-11-30T19:19:33.458Z",
+      "last_observed_at": "2026-11-30T19:19:33.458Z"
+    },
+    {
+      "id": "df0402ba-4cbb-4d65-a4ca-279a1b2b38d5",
+      "stage_id": "document",
+      "stage_attempt_id": "617af974-3b16-43c3-8535-5ec3b98ccc17",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T19:19:33.458Z",
+      "ended_at": "2026-11-30T19:20:44.943Z",
+      "last_observed_at": "2026-11-30T19:20:44.943Z"
+    },
+    {
+      "id": "91d03d0a-19ff-4644-a228-aaf15f31aa40",
+      "stage_id": "document",
+      "stage_attempt_id": "617af974-3b16-43c3-8535-5ec3b98ccc17",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting Document commits",
+      "started_at": "2026-11-30T19:20:44.943Z",
       "ended_at": null,
-      "last_observed_at": "2026-11-30T18:43:30.577Z"
+      "last_observed_at": "2026-11-30T19:20:44.943Z"
     }
   ],
   "checks": [
@@ -1464,21 +1518,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "617af974-3b16-43c3-8535-5ec3b98ccc17",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-30T19:20:44.669Z",
+      "ended_at": "2026-11-30T19:20:44.669Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied 'Approve, fix both': approved the 13 updated docs and closed ledgers, with RF-037 (CLAUDE.md and agent files) and RF-038 (docs/Stories/index.md) fixed first; graph check 0 errors, quality validate passed",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-11-30T18:43:30.577Z",
+    "as_of": "2026-11-30T19:20:44.944Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 2507.8759999999997,
-    "observed_wait_seconds": 75164.008,
+    "observed_work_seconds": 4557.005999999999,
+    "observed_wait_seconds": 75349.122,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0,
-    "unclassified_seconds": 114.31599999999162,
+    "open_wait_seconds": 0.001,
+    "unclassified_seconds": 114.43799999999848,
     "rework_seconds": 154.48700000000002,
     "blocked_seconds": 517.625,
-    "approval_wait_seconds": 74227.85800000001,
+    "approval_wait_seconds": 74319.929,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.8,
     "human_reported_seconds": null,
@@ -1487,43 +1556,43 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-11-30T18:43:30.433Z",
+    "as_of": "2026-11-30T19:20:44.806Z",
     "source": "2-report.md",
-    "source_sha256": "4c5032d8b764c434a31b528a43a5767bc6de6cb0d3dd71cbbc3ea427b9c4dbbc",
+    "source_sha256": "0452021c4e3f9e6b5019d4936811df2c5062dc0e4f226ae7e50f907c35b2457d",
     "findings": {
-      "total": 27,
+      "total": 38,
       "by_kind": {
-        "deviation": 1,
+        "deviation": 2,
         "bug": 1,
         "design": 4,
         "improve": 16,
         "security": 0,
         "performance": 1,
-        "docs": 4
+        "docs": 14
       },
       "by_severity": {
         "critical": 0,
         "high": 0,
         "medium": 1,
-        "low": 10,
-        "info": 16
+        "low": 14,
+        "info": 23
       },
       "by_classification": {
-        "introduced": 22,
-        "pre-existing": 3,
+        "introduced": 31,
+        "pre-existing": 5,
         "ruled-out": 0,
         "advisory": 2
       },
       "by_resolution": {
-        "open": 1,
-        "fixed": 21,
+        "open": 0,
+        "fixed": 23,
         "accepted": 3,
         "tech-debt": 2,
-        "doc-updated": 0
+        "doc-updated": 10
       },
       "deviations_by_type": {
         "contradiction": 1,
-        "extension": 0,
+        "extension": 1,
         "omission": 0
       },
       "pr_review": {
@@ -1564,8 +1633,6 @@
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": [
-      "RF-001: open"
-    ]
+    "closure_issues": []
   }
 }
