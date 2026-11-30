@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-11-29T21:06:31Z }
 | PR     | —                                                                                                              |
 | Author | savinnp                                                                                                        |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
 
 Task tracking: the Claude desktop app's task list (`update_plan`) mirrors the seven stages; this report is authoritative.
 
@@ -24,11 +24,11 @@ Task tracking: the Claude desktop app's task list (`update_plan`) mirrors the se
 
 | #   | Step | Status | Notes | Test | Docs |
 | --- | ---- | ------ | ----- | ---- | ---- |
-| 1   | Domain: gap contract (`MinimumGap`, `GapTooShort`, `WithMinimumGap`) | ✅ Done | `@domain-dev`; 2 files; build 0 warnings, 48/48 tests as on the baseline |      |      |
-| 2   | Tests: domain gap cases | ✅ Done | `@domain-dev`; 34 cases, 3 red as planned (gap not in `Validate` yet), 31 green; review fix RF-014/015 → 36 green |      |      |
-| 3   | Tests: API gap cases | ✅ Done | `@web-app`; 29 cases, 3 red as planned (201 instead of 409), 26 green; review fix RF-014/016 → 30 green |      |      |
-| 4   | Domain: the gap rule in `Validate` | ✅ Done | `@domain-dev`; domain 34/34; API gap cases still red (AC-6 rule-only evidence); overlap search restructured, same behaviour |      |      |
-| 5   | Web: pre-filter and 409 in `BookingService` | ✅ Done | `@web-app`; build 0 warnings; 63/63 tests (34 + 29); AC-7/AC-9 inspected; `@architect` review: go |      |      |
+| 1   | Domain: gap contract (`MinimumGap`, `GapTooShort`, `WithMinimumGap`) | ✅ Done | `@domain-dev`; 2 files; build 0 warnings, 48/48 tests as on the baseline | ✅ |      |
+| 2   | Tests: domain gap cases | ✅ Done | `@domain-dev`; 34 cases, 3 red as planned (gap not in `Validate` yet), 31 green; review fix RF-014/015 → 36 green; Test-stage fix RF-018..021 → 43 green | ✅ |      |
+| 3   | Tests: API gap cases | ✅ Done | `@web-app`; 29 cases, 3 red as planned (201 instead of 409), 26 green; review fix RF-014/016 → 30 green; Test-stage fix RF-024/025 → 31 green | ✅ |      |
+| 4   | Domain: the gap rule in `Validate` | ✅ Done | `@domain-dev`; domain 34/34; API gap cases still red (AC-6 rule-only evidence); overlap search restructured, same behaviour; AC-6 rerun on `e789e41` in Test | ✅ |      |
+| 5   | Web: pre-filter and 409 in `BookingService` | ✅ Done | `@web-app`; build 0 warnings; 63/63 tests (34 + 29); AC-7/AC-9 inspected; `@architect` review: go; AC-10 on the page in Test | ✅ |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -40,19 +40,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 33m 19s · Wait: 20h 49m 8s · Unclassified: 1m 54s
+Observed work: 41m 42s · Wait: 20h 52m 44s · Unclassified: 2m 0s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-11-29T21:07:04.512Z | 2026-11-29T21:09:21.754Z | 2m 17s | 1m 14s | 1m 4s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-11-29T21:09:21.871Z | 2026-11-29T21:12:06.618Z | 2m 45s | 17s | 2m 28s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-11-29T21:12:06.994Z | 2026-11-30T17:56:48.997Z | 20h 44m 42s | 12m 28s | 20h 32m 14s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | 2026-11-30T17:56:49.182Z | unavailable | unavailable | 19m 21s | 13m 22s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
-| test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| implement | 2026-11-30T17:56:49.182Z | 2026-11-30T18:32:53.446Z | 36m 4s | 19m 21s | 14m 50s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
+| test | 2026-11-30T18:32:53.590Z | unavailable | unavailable | 8m 23s | 2m 8s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 17 · open 1 · PR findings 0 · critical 0 · debt 1 · tests written unavailable · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 27 · open 1 · PR findings 10 · critical 0 · debt 2 · tests written 28 · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -60,7 +60,7 @@ Quality (recorded inventory): findings 17 · open 1 · PR findings 0 · critical
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 33m 19s · Wait: 20h 49m 8s · Unclassified: 1m 54s
+Observed work: 41m 42s · Wait: 20h 52m 44s · Unclassified: 2m 0s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -92,6 +92,16 @@ Observed work: 33m 19s · Wait: 20h 49m 8s · Unclassified: 1m 54s
 | RF-015 | implement | implementation-review | improve | — | info | introduced | "Overlap first" is tested only when the overlapping booking starts before the gap booking | BookingRulesTests.cs:134-143 | fixed | — | Developer chose to fix: `Overlap_is_reported_instead_of_the_gap_when_the_too_close_booking_is_earlier` added by `@domain-dev` (09:00–09:55 and 10:30–11:00, request 10:00–10:45 → one `Overlap`); domain 36/36 (check `step-02-test-domain-run-02`) |
 | RF-016 | implement | implementation-review | improve | — | info | introduced | The API gap test does not assert the title "Booking conflict" that AC-1 names | BookingApiTests.cs:114-125 | fixed | — | Developer chose to fix: `Assert.Equal("Booking conflict", problem.Title)` added by `@web-app`; API 30/30 (check `step-03-test-run-02`) |
 | RF-017 | implement | implementation-review | bug | — | low | pre-existing | Listing the last day of the date range throws: `GET /api/bookings?date=9999-12-31` returns 500 and `/?date=9999-12-31` breaks the page's circuit (`dayStart.AddDays(1)`); "next day" on that date also throws | BookingService.cs:26; Home.razor:15, 150, 153 | tech-debt | TD-1 | Not caused by this story; AC-9 keeps `GetBookingsAsync` unchanged. Deferral authorised by the developer ("Yes, fix and defer", 2026-11-30) |
+| RF-018 | test | pr-review | improve | — | low | introduced | The rejection side of the gap boundary is tested only at 0 and 5 minutes: a window built from 9 minutes instead of `MinimumGap` would pass every test | BookingRulesTests.cs:111-115 | fixed | — | Developer: "Fix all, defer TD-2". `@domain-dev` added 11:09–12:00 and 09:00–09:51; domain 43/43 (check `test-fix-domain-run-01`) |
+| RF-019 | test | pr-review | improve | — | low | introduced | No test proves conflicts are skipped for an interval that is invalid on its own; removing the `timeErrors.Count == 0` guard breaks nothing (gap: introduced; overlap: pre-existing) | BookingRules.cs:39; BookingRulesTests.cs:212-227 | fixed | — | Developer: "Fix all, defer TD-2". `@domain-dev` added `Conflicts_are_not_checked_for_an_invalid_interval` (3 cases); domain 43/43 |
+| RF-020 | test | pr-review | improve | — | info | introduced | Which neighbour is reported when both are too close (the earlier one) is not pinned, and no test passes bookings out of order | BookingRules.cs:43, 57 | fixed | — | Developer: "Fix all, defer TD-2". `@domain-dev` added `Earlier_booking_is_reported_when_both_neighbours_are_too_close` (bookings passed out of order); domain 43/43 |
+| RF-021 | test | pr-review | improve | — | info | introduced | No test shows a conflict error reported together with a text error (gap: introduced; overlap: pre-existing) | BookingRulesTests.cs:212-227 | fixed | — | Developer: "Fix all, defer TD-2". `@domain-dev` added `Gap_conflict_is_reported_together_with_text_errors`; domain 43/43 |
+| RF-022 | test | pr-review | docs | — | info | introduced | `MinimumGap` has no summary, and the name alone does not say "between bookings of the same room" | BookingRules.cs:12 | fixed | — | Developer: "Fix all, defer TD-2". `@domain-dev` added the one-line summary (comment only); build 0 warnings (check `test-fix-build-run-01`) |
+| RF-023 | test | pr-review | docs | — | info | introduced | The `existingBookings` param doc reads as if only other rooms' bookings may be extra; same-room bookings farther than the gap are ignored too | BookingRules.cs:22-23 | fixed | — | Developer: "Fix all, defer TD-2". `@domain-dev` reworded the param doc as proposed (comment only); build 0 warnings |
+| RF-024 | test | pr-review | improve | — | low | introduced | The 409 gap API test checks `Title` and `Detail` but not the `errors` list, which the conventions require and the 400 tests check | BookingApiTests.cs:119-126 | fixed | — | Developer: "Fix all, defer TD-2". `@web-app` added the `Errors` assertion; API 31/31 (check `test-fix-all-run-01`) |
+| RF-025 | test | pr-review | improve | — | low | introduced | No API test covers a conflict together with a broken rule (409 wins, all messages listed); pre-existing for `Overlap`, extended to `GapTooShort` | BookingService.cs:10; HTTP API.md:92 | fixed | — | Developer: "Fix all, defer TD-2". `@web-app` added `Booking_with_a_gap_conflict_and_a_broken_rule_returns_409_with_all_messages`; API 31/31 |
+| RF-026 | test | pr-review | improve | — | info | pre-existing | After a failed create the page does not reload bookings, so a conflict message can name a booking someone else added that the grid does not show yet | Home.razor:181-185 | tech-debt | TD-2 | Outside this story (UI unchanged by intent). Deferral authorised by the developer ("Fix all, defer TD-2", 2026-11-30) |
+| RF-027 | test | pr-review | performance | — | info | pre-existing | The pre-filter has no lower bound on `Start`, so each create reads the room's whole booking history under the write lock | BookingService.cs:53-55; System Sizing.md:57-58 | accepted | — | Ruled out at the planned scale: ≤ 40 bookings a day, about 3,650 rows per room per year (System Sizing); the plan kept the query shape on purpose; the architect review reached the same conclusion |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -169,11 +179,35 @@ assertion (RF-014, RF-016). `dotnet build` 0 warnings; `dotnet test` 36 + 30 = 6
 Steps 1 and 4 edit the same files; the API-tests commit sits before the service commit, so the
 rule-only state of AC-6 can be checked out and rerun (its 4 API gap cases are red there by design).
 
+### Test stage review (component owners)
+
+`@domain-dev` and `@web-app` reviewed their components read-only: no critical, high or medium
+findings; RF-018 to RF-027 recorded. Coverage they confirmed: every intent example, half-open
+boundaries, the clamp, invariant formatting, no web/EF references in the domain; transaction
+scope, SQL parameters, 409 mapping and ProblemDetails shape, office-local times, no new
+configuration, per-test SQLite files. For the Document stage (LLD lag, not a finding): HTTP API.md
+sequence branch "errors contain Overlap" and ":92 any error is an overlap → 409", and Booking
+Service.md "No overlap under concurrency" also need the gap.
+
+### Test stage: checks, fixes and acceptance criteria
+
+Build 0 warnings; `dotnet test` 66/66 on the Implement commits (`test-suite-run-01`). AC-6 rerun on
+`e789e41` exported with `git archive` (rule and API tests, service unchanged): 4 gap cases red with
+`Created`; green at `HEAD` (`test-ac6-rerun-01`). AC-10 on the schedule page in the built-in browser
+against the developer-started app (`test-ac10-browser-01`, source self): exact gap message, nothing
+added, grid unchanged; the test booking on 2026-12-15 was deleted afterwards. The developer chose
+"Fix all, defer TD-2": RF-018..RF-025 fixed by `@domain-dev` and `@web-app` (tests and two doc
+comments, no behaviour change); RF-026 → TD-2; RF-027 accepted. The developer's app was still
+running (PID 27040, port 5080) after they stopped it, so the final run used
+`dotnet test --artifacts-path <scratchpad>`: same sources, separate output folder; 43 + 31 = 74
+passed, build 0 warnings. Typecheck is the compiler (Build); no linter is configured.
+
 ## Tech Debt
 
 | #   | Description | Type | Tracker | Finding | Owner | Next action |
 | --- | ----------- | ---- | ------- | ------- | ----- | ----------- |
 | TD-1 | Day listing and day navigation throw on the last day of the `DateTime` range (9999-12-31): API 500, broken page circuit. Pre-existing, out of this story's scope | cleanup | — | RF-017 | savinnp (developer) | Open a separate `fix/` story: bound `GetBookingsAsync`'s next-day computation and the page's "next day" link at the range end, with an API test for `?date=9999-12-31` |
+| TD-2 | After a failed create the schedule page keeps its old grid, so an overlap or gap message can name a booking another person added after the page loaded. Pre-existing, outside this story (UI unchanged by intent) | ux | — | RF-026 | savinnp (developer) | Separate story: in `Home.razor`'s create error branch, reload the day's bookings when `result.IsConflict` |
 
 <!--
 Type values: blocker · dependency · cleanup · security · performance · ux
@@ -185,6 +219,8 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 | Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
 | ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| tests/RoomBooking.Domain.Tests | ✅ 0 warnings | ✅ | — | — | 18 | 43 | 0 | 0 | Checks `test-fix-build-run-01`, `test-fix-all-run-01` (`dotnet test --artifacts-path` while the app held the default `bin/`); 27 cases on `main`, 2 removed, 18 new: `git diff main -- tests/RoomBooking.Domain.Tests` |
+| tests/RoomBooking.Web.Tests | ✅ 0 warnings | ✅ | — | — | 10 | 31 | 0 | 0 | Checks `test-fix-build-run-01`, `test-fix-all-run-01`; 21 cases on `main`, 10 new: `git diff main -- tests/RoomBooking.Web.Tests` |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
