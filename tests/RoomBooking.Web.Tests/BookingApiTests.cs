@@ -107,11 +107,52 @@ public sealed class BookingApiTests : IDisposable
         Assert.Single(await GetBookingsAsync(Day));
     }
 
+    [Theory]
+    [InlineData("11:00", "12:00")] // starts when the existing booking ends
+    [InlineData("11:05", "12:00")] // starts 5 minutes after it ends
+    [InlineData("09:00", "10:00")] // ends when the existing booking starts
+    [InlineData("09:00", "09:55")] // ends 5 minutes before it starts
+    public async Task Booking_less_than_10_minutes_from_another_in_the_same_room_returns_409(string start, string end)
+    {
+        await CreateAsync(NewBooking(start: "10:00", end: "11:00", title: "Standup"));
+
+        var problem = await ReadProblemAsync(await PostAsync(NewBooking(start: start, end: end)), HttpStatusCode.Conflict);
+
+        Assert.Equal("Booking conflict", problem.Title);
+        Assert.Equal(
+            "The room is booked from 10:00 to 11:00 (\"Standup\"); " +
+            "bookings of the same room need at least 10 minutes between them.",
+            problem.Detail);
+        Assert.Single(await GetBookingsAsync(Day));
+    }
+
+    [Theory]
+    [InlineData("11:10", "12:00")] // starts 10 minutes after the existing booking ends
+    [InlineData("09:00", "09:50")] // ends 10 minutes before it starts
+    public async Task Booking_10_minutes_from_another_in_the_same_room_returns_201(string start, string end)
+    {
+        await CreateAsync(NewBooking(start: "10:00", end: "11:00"));
+
+        await CreateAsync(NewBooking(start: start, end: end));
+
+        Assert.Equal(2, (await GetBookingsAsync(Day)).Length);
+    }
+
     [Fact]
     public async Task Booking_at_the_same_time_in_another_room_returns_201()
     {
         await CreateAsync(NewBooking(roomId: 1));
         await CreateAsync(NewBooking(roomId: 2));
+
+        Assert.Equal(2, (await GetBookingsAsync(Day)).Length);
+    }
+
+    [Fact]
+    public async Task Booking_next_to_another_in_another_room_returns_201()
+    {
+        await CreateAsync(NewBooking(roomId: 1, start: "10:00", end: "11:00"));
+
+        await CreateAsync(NewBooking(roomId: 2, start: "11:00", end: "12:00"));
 
         Assert.Equal(2, (await GetBookingsAsync(Day)).Length);
     }
@@ -128,6 +169,19 @@ public sealed class BookingApiTests : IDisposable
         Assert.Equal([message], problem.Errors);
         Assert.Equal(message, problem.Detail);
         Assert.Empty(await GetBookingsAsync(Day));
+    }
+
+    [Theory]
+    [InlineData("0001-01-01T00:00:00", "0001-01-01T01:00:00")] // first day of the DateTime range
+    [InlineData("9999-12-31T18:00:00", "9999-12-31T23:59:00")] // last day of the DateTime range
+    public async Task Booking_at_the_edge_of_the_date_range_returns_400(string start, string end)
+    {
+        // The service queries before it validates, so these times must still get 400, not 500.
+        var body = new { roomId = 1, title = "Planning", organizer = "Alex", start, end };
+
+        var problem = await ReadProblemAsync(await PostAsync(body), HttpStatusCode.BadRequest);
+
+        Assert.Equal(["Bookings are only allowed during working hours, 09:00–19:00."], problem.Errors);
     }
 
     [Fact]
